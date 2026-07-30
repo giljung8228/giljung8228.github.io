@@ -1,803 +1,474 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta
-            name="description"
-            content="문제를 끝까지 이해하고 선택의 이유를 설명하는 백엔드 개발자 최길중의 포트폴리오입니다."
-    >
-
-    <title>최길중 | Backend Developer</title>
-
-    <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
-
-<!-- 상단 메뉴 -->
-<header class="header">
-    <div class="container header-inner">
-
-        <a href="#home" class="logo">
-            GILJUNG<span>.</span>
-        </a>
-
-        <button
-                type="button"
-                class="menu-button"
-                id="menuButton"
-                aria-label="메뉴 열기"
-                aria-expanded="false"
-        >
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-
-        <nav class="nav" id="navigation">
-            <a href="#home" class="nav-link active">Home</a>
-            <a href="#about" class="nav-link">About Me</a>
-            <a href="#projects" class="nav-link">Projects</a>
-            <a href="#experience" class="nav-link">Experience</a>
-            <a href="#contact" class="nav-link">Contact</a>
-        </nav>
-
-    </div>
-</header>
-
-<main>
-
-    <!-- Home -->
-    <section id="home" class="hero">
-        <div class="container hero-layout">
-
-            <div class="hero-content reveal">
-
-                <p class="eyebrow">
-                    BACKEND DEVELOPER
-                </p>
-
-                <h1>
-                    문제를 끝까지 이해하고,<br>
-                    더 나은 답을 찾는 개발자<br>
-                    <span>최길중</span>입니다.
-                </h1>
-
-                <p class="hero-description">
-                    단순히 동작하는 기능을 만드는 것보다,<br>
-                    왜 이렇게 동작하는지 이해하는 과정을 중요하게 생각합니다.
-                </p>
-
-                <p class="hero-summary">
-                    문제가 발생했을 때 임시로 막는 데서 끝내지 않고,
-                    원인을 찾고 여러 해결 방법을 비교하며 결과를 검증합니다.
-                    신뢰할 수 있는 서비스를 만들고,
-                    함께 일하는 사람에게 문제와 선택의 이유를
-                    명확하게 설명할 수 있는 개발자로 성장하고 있습니다.
-                </p>
-
-                <div class="hero-buttons">
-
-                    <a href="#projects" class="button primary-button">
-                        프로젝트 보기
-                    </a>
-
-                    <a
-                            href="https://github.com/giljung8228"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="button secondary-button"
-                    >
-                        GitHub 방문
-                    </a>
-
-                </div>
-
+<!doctype html>
+<html lang="en">
+    <head>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <link rel="icon" href="img/favicon.png" type="image/png">
+        <title>Ronin Multi</title>
+        <!-- Bootstrap CSS -->
+        <link rel="stylesheet" href="css/bootstrap.css">
+        <link rel="stylesheet" href="vendors/linericon/style.css">
+        <link rel="stylesheet" href="css/font-awesome.min.css">
+        <link rel="stylesheet" href="vendors/owl-carousel/owl.carousel.min.css">
+        <link rel="stylesheet" href="vendors/lightbox/simpleLightbox.css">
+        <link rel="stylesheet" href="vendors/nice-select/css/nice-select.css">
+        <link rel="stylesheet" href="vendors/animate-css/animate.css">
+        <link rel="stylesheet" href="vendors/flaticon/flaticon.css">
+        <!-- main css -->
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/responsive.css">
+    </head>
+    <body>
+        
+        <!--================Header Menu Area =================-->
+        <header class="header_area">
+            <div class="main_menu" id="mainNav">
+            	<nav class="navbar navbar-expand-lg navbar-light">
+					<div class="container box_1620">
+						<!-- Brand and toggle get grouped for better mobile display -->
+						<a class="navbar-brand logo_h" href="index.html"><img src="img/logo.png" alt=""></a>
+						<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+							<span class="icon-bar"></span>
+							<span class="icon-bar"></span>
+							<span class="icon-bar"></span>
+						</button>
+						<!-- Collect the nav links, forms, and other content for toggling -->
+						<div class="collapse navbar-collapse offset" id="navbarSupportedContent">
+							<ul class="nav navbar-nav menu_nav ml-auto">
+								<li class="nav-item active"><a class="nav-link" href="index.html">Home</a></li> 
+								<li class="nav-item"><a class="nav-link" href="about-us.html">About</a></li> 
+								<li class="nav-item"><a class="nav-link" href="services.html">Services</a>
+								<li class="nav-item submenu dropdown">
+									<a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Pages</a>
+									<ul class="dropdown-menu">
+										<li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+										<li class="nav-item"><a class="nav-link" href="portfolio-details.html">Project Details</a></li>
+										<li class="nav-item"><a class="nav-link" href="elements.html">Elements</a></li>
+									</ul>
+								</li> 
+								<li class="nav-item submenu dropdown">
+									<a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Blog</a>
+									<ul class="dropdown-menu">
+										<li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+										<li class="nav-item"><a class="nav-link" href="single-blog.html">Blog Details</a></li>
+									</ul>
+								</li> 
+								<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+							</ul>
+						</div> 
+					</div>
+            	</nav>
             </div>
-
-            <div class="hero-visual reveal">
-
-                <div class="identity-card">
-
-                    <p class="identity-label">
-                        HOW I WORK
-                    </p>
-
-                    <h2>
-                        결과만큼 과정과<br>
-                        선택의 이유를 중요하게 생각합니다.
-                    </h2>
-
-                    <div class="identity-list">
-
-                        <div class="identity-item">
-                            <span>01</span>
-
-                            <div>
-                                <strong>왜 그런지 먼저 이해합니다</strong>
-
-                                <p>
-                                    코드부터 수정하기보다 문제의 원인과
-                                    전체 흐름을 먼저 확인합니다.
-                                </p>
+        </header>
+        <!--================Header Menu Area =================-->
+        
+        <!--================Home Banner Area =================-->
+        <section class="home_banner_area">
+            <div class="banner_inner">
+				<div class="container">
+					<div class="row">
+						<div class="col-lg-6">
+							<div class="home_left_img">
+								<img src="img/banner/home-left-1.png" alt="">
+							</div>
+						</div>
+						<div class="col-lg-6">
+							<div class="banner_content">
+								<h5>This is me</h5>
+								<h2>Travor James</h2>
+								<p>You will begin to realise why this exercise is called the Dickens Pattern (with reference to the ghost showing Scrooge some different futures)</p>
+								<a class="banner_btn" href="#">Discover Now</a>
+							</div>
+						</div>
+					</div>
+				</div>
+            </div>
+        </section>
+        <!--================End Home Banner Area =================-->
+        
+        <!--================Welcome Area =================-->
+        <section class="welcome_area p_120">
+        	<div class="container">
+        		<div class="row welcome_inner">
+        			<div class="col-lg-6">
+        				<div class="welcome_text">
+        					<h4>About Myself</h4>
+        					<p>inappropriate behavior is often laughed off as “boys will be boys,” women face higher conduct standards especially in the workplace. That’s why it’s crucial that, as women, our behavior on the job is beyond reproach. inappropriate behavior is often laughed.</p>
+        					<div class="row">
+        						<div class="col-md-4">
+        							<div class="wel_item">
+        								<i class="lnr lnr-database"></i>
+        								<h4>$2.5M</h4>
+        								<p>Total Donation</p>
+        							</div>
+        						</div>
+        						<div class="col-md-4">
+        							<div class="wel_item">
+        								<i class="lnr lnr-book"></i>
+        								<h4>1465</h4>
+        								<p>Total Projects</p>
+        							</div>
+        						</div>
+        						<div class="col-md-4">
+        							<div class="wel_item">
+        								<i class="lnr lnr-users"></i>
+        								<h4>3965</h4>
+        								<p>Total Volunteers</p>
+        							</div>
+        						</div>
+        					</div>
+        				</div>
+        			</div>
+        			<div class="col-lg-6">
+        				<div class="tools_expert">
+        					<h3>Tools Expertness</h3>
+        					<div class="skill_main">
+								<div class="skill_item">
+									<h4>After Effects <span class="counter">85</span>%</h4>
+									<div class="progress">
+										<div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+									</div>
+								</div>
+								<div class="skill_item">
+									<h4>Photoshop <span class="counter">90</span>%</h4>
+									<div class="progress">
+										<div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+									</div>
+								</div>
+								<div class="skill_item">
+									<h4>Illustrator <span class="counter">70</span>%</h4>
+									<div class="progress">
+										<div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+									</div>
+								</div>
+								<div class="skill_item">
+									<h4>Sublime <span class="counter">95</span>%</h4>
+									<div class="progress">
+										<div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+									</div>
+								</div>
+								<div class="skill_item">
+									<h4>Sketch <span class="counter">75</span>%</h4>
+									<div class="progress">
+										<div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+									</div>
+								</div>
+							</div>
+        				</div>
+        			</div>
+        		</div>
+        	</div>
+        </section>
+        <!--================End Welcome Area =================-->
+        
+        <!--================Feature Area =================-->
+        <section class="feature_area p_120">
+        	<div class="container">
+        		<div class="main_title">
+        			<h2>offerings to my clients</h2>
+        			<p>If you are looking at blank cassettes on the web, you may be very confused at the difference in price. You may see some for as low as $.17 each.</p>
+        		</div>
+        		<div class="feature_inner row">
+        			<div class="col-lg-4 col-md-6">
+        				<div class="feature_item">
+        					<i class="flaticon-city"></i>
+        					<h4>Architecture</h4>
+        					<p>If you are looking at blank cassettes on the web, you may be very confused at the difference in price. You may see some for as low as $17 each.</p>
+        				</div>
+        			</div>
+        			<div class="col-lg-4 col-md-6">
+        				<div class="feature_item">
+        					<i class="flaticon-skyline"></i>
+        					<h4>Interior Design</h4>
+        					<p>If you are looking at blank cassettes on the web, you may be very confused at the difference in price. You may see some for as low as $17 each.</p>
+        				</div>
+        			</div>
+        			<div class="col-lg-4 col-md-6">
+        				<div class="feature_item">
+        					<i class="flaticon-sketch"></i>
+        					<h4>Concept Design</h4>
+        					<p>If you are looking at blank cassettes on the web, you may be very confused at the difference in price. You may see some for as low as $17 each.</p>
+        				</div>
+        			</div>
+        			<div class="col-lg-4 col-md-6">
+        				<div class="feature_item">
+        					<i class="flaticon-city"></i>
+        					<h4>Architecture</h4>
+        					<p>If you are looking at blank cassettes on the web, you may be very confused at the difference in price. You may see some for as low as $17 each.</p>
+        				</div>
+        			</div>
+        			<div class="col-lg-4 col-md-6">
+        				<div class="feature_item">
+        					<i class="flaticon-skyline"></i>
+        					<h4>Interior Design</h4>
+        					<p>If you are looking at blank cassettes on the web, you may be very confused at the difference in price. You may see some for as low as $17 each.</p>
+        				</div>
+        			</div>
+        			<div class="col-lg-4 col-md-6">
+        				<div class="feature_item">
+        					<i class="flaticon-sketch"></i>
+        					<h4>Concept Design</h4>
+        					<p>If you are looking at blank cassettes on the web, you may be very confused at the difference in price. You may see some for as low as $17 each.</p>
+        				</div>
+        			</div>
+        		</div>
+        	</div>
+        </section>
+        <!--================End Feature Area =================-->
+        
+        <!--================Projects Area =================-->
+        <section class="projects_area p_120">
+        	<div class="container">
+        		<div class="main_title">
+					<h2>Our Recent Completed Projects</h2>
+					<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor</p>
+				</div>
+        		<div class="projects_fillter">
+					<ul class="filter list">
+						<li class="active" data-filter="*"><a href="#">All Categories</a></li>
+						<li data-filter=".brand"><a href="#">Branding</a></li>
+						<li data-filter=".work"><a href="#">Creative Work </a></li>
+						<li data-filter=".web"><a href="#">Web Design</a></li>
+					</ul>
+				</div>
+				<div class="projects_inner row">
+					<div class="col-lg-4 col-sm-6 brand web">
+						<div class="projects_item">
+							<img class="img-fluid" src="img/projects/projects-1.jpg" alt="">
+							<div class="projects_text">
+								<a href="portfolio-details.html"><h4>3D Helmet Design</h4></a>
+								<p>Client Project</p>
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-4 col-sm-6 brand work">
+						<div class="projects_item">
+							<img class="img-fluid" src="img/projects/projects-2.jpg" alt="">
+							<div class="projects_text">
+								<a href="portfolio-details.html"><h4>3D Helmet Design</h4></a>
+								<p>Client Project</p>
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-4 col-sm-6 work">
+						<div class="projects_item">
+							<img class="img-fluid" src="img/projects/projects-3.jpg" alt="">
+							<div class="projects_text">
+								<a href="portfolio-details.html"><h4>3D Helmet Design</h4></a>
+								<p>Client Project</p>
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-4 col-sm-6 brand web">
+						<div class="projects_item">
+							<img class="img-fluid" src="img/projects/projects-4.jpg" alt="">
+							<div class="projects_text">
+								<a href="portfolio-details.html"><h4>3D Helmet Design</h4></a>
+								<p>Client Project</p>
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-4 col-sm-6 brand work">
+						<div class="projects_item">
+							<img class="img-fluid" src="img/projects/projects-5.jpg" alt="">
+							<div class="projects_text">
+								<a href="portfolio-details.html"><h4>3D Helmet Design</h4></a>
+								<p>Client Project</p>
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-4 col-sm-6 brand work web">
+						<div class="projects_item">
+							<img class="img-fluid" src="img/projects/projects-6.jpg" alt="">
+							<div class="projects_text">
+								<a href="portfolio-details.html"><h4>3D Helmet Design</h4></a>
+								<p>Client Project</p>
+							</div>
+						</div>
+					</div>
+				</div>
+        	</div>
+        </section>
+        <!--================End Projects Area =================-->
+        
+        <!--================Testimonials Area =================-->
+        <section class="testimonials_area p_120">
+        	<div class="container">
+        		<div class="main_title">
+        			<h2>Testimonials</h2>
+        			<p>If you are looking at blank cassettes on the web, you may be very confused at the difference in price. You may see some for as low as $.17 each.</p>
+        		</div>
+        		<div class="testi_inner">
+					<div class="testi_slider owl-carousel">
+						<div class="item">
+							<div class="testi_item">
+								<p>As conscious traveling Paup ers we must always be oncerned about our dear Mother Earth. If you think about it, you travel across her face</p>
+								<h4>Fanny Spencer</h4>
+								<a href="#"><i class="fa fa-star"></i></a>
+								<a href="#"><i class="fa fa-star"></i></a>
+								<a href="#"><i class="fa fa-star"></i></a>
+								<a href="#"><i class="fa fa-star"></i></a>
+								<a href="#"><i class="fa fa-star-half-o"></i></a>
+							</div>
+						</div>
+						<div class="item">
+							<div class="testi_item">
+								<p>As conscious traveling Paup ers we must always be oncerned about our dear Mother Earth. If you think about it, you travel across her face</p>
+								<h4>Fanny Spencer</h4>
+								<a href="#"><i class="fa fa-star"></i></a>
+								<a href="#"><i class="fa fa-star"></i></a>
+								<a href="#"><i class="fa fa-star"></i></a>
+								<a href="#"><i class="fa fa-star"></i></a>
+								<a href="#"><i class="fa fa-star-half-o"></i></a>
+							</div>
+						</div>
+						<div class="item">
+							<div class="testi_item">
+								<p>As conscious traveling Paup ers we must always be oncerned about our dear Mother Earth. If you think about it, you travel across her face</p>
+								<h4>Fanny Spencer</h4>
+								<a href="#"><i class="fa fa-star"></i></a>
+								<a href="#"><i class="fa fa-star"></i></a>
+								<a href="#"><i class="fa fa-star"></i></a>
+								<a href="#"><i class="fa fa-star"></i></a>
+								<a href="#"><i class="fa fa-star-half-o"></i></a>
+							</div>
+						</div>
+					</div>
+        		</div>
+        	</div>
+        </section>
+        <!--================End Testimonials Area =================-->
+        
+        <!--================Latest Blog Area =================-->
+        <section class="latest_blog_area p_120">
+        	<div class="container">
+        		<div class="main_title">
+        			<h2>Latest Posts from Blog</h2>
+        			<p>If you are looking at blank cassettes on the web, you may be very confused at the difference in price. You may see some for as low as $.17 each.</p>
+        		</div>
+        		<div class="row latest_blog_inner">
+        			<div class="col-lg-4">
+        				<div class="l_blog_item">
+        					<div class="l_blog_img">
+        						<img class="img-fluid" src="img/blog/home-blog/home-blog-1.jpg" alt="">
+        					</div>
+        					<div class="l_blog_text">
+        						<div class="date">
+        							<a href="#">25 October, 2017  |  By Mark Wiens</a>
+        						</div>
+        						<a href="#"><h4>Addiction When Gambling Becomes A Problem</h4></a>
+        						<p>Computers have become ubiquitous in almost every facet of our lives. At work, desk jockeys spend hours in front of their desktops, while delivery people scan bar codes with handhelds and workers in the field stay</p>
+        					</div>
+        				</div>
+        			</div>
+        			<div class="col-lg-4">
+        				<div class="l_blog_item">
+        					<div class="l_blog_img">
+        						<img class="img-fluid" src="img/blog/home-blog/home-blog-2.jpg" alt="">
+        					</div>
+        					<div class="l_blog_text">
+        						<div class="date">
+        							<a href="#">25 October, 2017  |  By Mark Wiens</a>
+        						</div>
+        						<a href="#"><h4>Make Myspace Your Best Designed Space</h4></a>
+        						<p>Computers have become ubiquitous in almost every facet of our lives. At work, desk jockeys spend hours in front of their desktops, while delivery people scan bar codes with handhelds and workers in the field stay</p>
+        					</div>
+        				</div>
+        			</div>
+        			<div class="col-lg-4">
+        				<div class="l_blog_item">
+        					<div class="l_blog_img">
+        						<img class="img-fluid" src="img/blog/home-blog/home-blog-3.jpg" alt="">
+        					</div>
+        					<div class="l_blog_text">
+        						<div class="date">
+        							<a href="#">25 October, 2017  |  By Mark Wiens</a>
+        						</div>
+        						<a href="#"><h4>Video Games Playing With Imagination</h4></a>
+        						<p>Computers have become ubiquitous in almost every facet of our lives. At work, desk jockeys spend hours in front of their desktops, while delivery people scan bar codes with handhelds and workers in the field stay</p>
+        					</div>
+        				</div>
+        			</div>
+        		</div>
+        	</div>
+        </section>
+        <!--================End Latest Blog Area =================-->
+        
+        <!--================Footer Area =================-->
+        <footer class="footer_area p_120">
+        	<div class="container">
+        		<div class="row footer_inner">
+        			<div class="col-lg-5 col-sm-6">
+        				<aside class="f_widget ab_widget">
+        					<div class="f_title">
+        						<h3>About Me</h3>
+        					</div>
+        					<p>Do you want to be even more successful? Learn to love learning and growth. The more effort you put into improving your skills,</p>
+        					<p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="fa fa-heart-o" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
+<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+</p>
+        				</aside>
+        			</div>
+        			<div class="col-lg-5 col-sm-6">
+        				<aside class="f_widget news_widget">
+        					<div class="f_title">
+        						<h3>Newsletter</h3>
+        					</div>
+        					<p>Stay updated with our latest trends</p>
+        					<div id="mc_embed_signup">
+                                <form target="_blank" action="https://spondonit.us12.list-manage.com/subscribe/post?u=1462626880ade1ac87bd9c93a&amp;id=92a4423d01" method="get" class="subscribe_form relative">
+                                	<div class="input-group d-flex flex-row">
+                                        <input name="EMAIL" placeholder="Enter email address" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Email Address '" required="" type="email">
+                                        <button class="btn sub-btn"><span class="lnr lnr-arrow-right"></span></button>		
+                                    </div>				
+                                    <div class="mt-10 info"></div>
+                                </form>
                             </div>
-                        </div>
-
-                        <div class="identity-item">
-                            <span>02</span>
-
-                            <div>
-                                <strong>여러 선택지를 비교합니다</strong>
-
-                                <p>
-                                    익숙한 방법을 바로 적용하지 않고
-                                    상황에 맞는 해결 방법을 고민합니다.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="identity-item">
-                            <span>03</span>
-
-                            <div>
-                                <strong>근거를 남기고 공유합니다</strong>
-
-                                <p>
-                                    선택한 이유와 결과를 기록하고
-                                    팀원이 이해할 수 있도록 설명합니다.
-                                </p>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <p class="identity-goal">
-                        “혼자 빠르게 만드는 개발자보다,<br>
-                        팀과 함께 오래 신뢰할 수 있는 서비스를 만드는 개발자가 되고 싶습니다.”
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- About Me -->
-    <section id="about" class="section about">
-        <div class="container">
-
-            <div class="about-content reveal">
-
-                <p class="section-label">
-                    ABOUT ME
-                </p>
-
-                <h2 class="about-title">
-                    동작하는 코드에서 멈추지 않고,<br>
-                    그 이유를 이해하는 개발자입니다.
-                </h2>
-
-                <p class="about-quote">
-                    “문제를 임시로 막기보다, 원인을 이해하고 더 나은 답을 찾습니다.”
-                </p>
-
-                <div class="about-description">
-
-                    <p>
-                        컴퓨터공학을 공부하며 가장 흥미를 느꼈던 순간은
-                        단순히 결과를 확인하는 것이 아니라,
-                        왜 그렇게 동작하는지를 이해했을 때였습니다.
-                    </p>
-
-                    <p>
-                        프로젝트에서도 익숙한 방법을 바로 적용하기보다
-                        문제의 원인을 먼저 확인하고, 여러 해결 방법을 비교하며
-                        상황에 맞는 선택을 내리는 과정을 중요하게 생각해 왔습니다.
-                        또한 선택한 이유와 결과를 기록하고,
-                        함께 일하는 사람이 이해할 수 있도록 설명하려고 노력합니다.
-                    </p>
-
-                    <p>
-                        앞으로는 장애와 트래픽이 발생하는 상황에서도
-                        신뢰할 수 있는 서비스를 만들고,
-                        팀과 함께 더 나은 답을 찾아갈 수 있는
-                        백엔드 개발자로 성장하고자 합니다.
-                    </p>
-
-                </div>
-
-                <a
-                        href="resume/최길중_이력서.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="resume-button"
-                >
-                    이력서 보기
-                    <span>↗</span>
-                </a>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects" class="section projects">
-        <div class="container">
-
-            <div class="section-heading reveal">
-
-                <p class="section-label">
-                    PROJECTS
-                </p>
-
-                <h2>
-                    고민과 해결 과정을 담은<br>
-                    주요 프로젝트입니다.
-                </h2>
-
-                <p>
-                    구현한 기능보다 어떤 문제를 발견하고,
-                    어떤 기준으로 해결 방법을 선택했는지를 중심으로 정리했습니다.
-                    프로젝트 이미지를 누르면 상세 페이지로 이동합니다.
-                </p>
-
-            </div>
-
-            <div class="project-grid">
-
-                <!-- For Pets -->
-                <article class="project-card featured-project reveal">
-
-                    <a
-                            href="projects/for-pets.html"
-                            class="project-thumbnail forpets-thumbnail project-thumbnail-link"
-                            aria-label="For Pets 프로젝트 상세 페이지로 이동"
-                    >
-                        <span class="project-index">01</span>
-
-                        <div class="project-symbol">
-                            🐾
-                        </div>
-
-                        <p>FOR PETS</p>
-
-                        <span class="project-view-text">
-                            프로젝트 자세히 보기 →
-                        </span>
-                    </a>
-
-                    <div class="project-content">
-
-                        <div class="project-header">
-
-                            <div>
-                                <p class="project-type">
-                                    TEAM PROJECT
-                                </p>
-
-                                <h3>
-                                    <a
-                                            href="projects/for-pets.html"
-                                            class="project-title-link"
-                                    >
-                                        For Pets
-                                    </a>
-                                </h3>
-                            </div>
-
-
-                        </div>
-
-                        <p class="project-description">
-                            쿠폰 동시성 제어, 멀티 서버 실시간 채팅,
-                            인증·인가와 성능 테스트를 담당한
-                            반려동물 돌봄 및 펫시터 매칭 플랫폼입니다.
-                        </p>
-
-                        <div class="project-role">
-
-                            <strong>담당 기능</strong>
-
-                            <ul>
-                                <li>쿠폰 발급 동시성 제어</li>
-                                <li>WebSocket 기반 실시간 채팅</li>
-                                <li>Spring Security·JWT 인증 및 인가</li>
-                                <li>k6 기반 부하 테스트와 성능 분석</li>
-                            </ul>
-
-                        </div>
-
-                        <div class="tech-tags">
-                            <span>Spring Boot</span>
-                            <span>Redis</span>
-                            <span>Redisson</span>
-                            <span>WebSocket</span>
-                            <span>k6</span>
-                        </div>
-
-                        <div class="project-links">
-
-                            <a
-                                    href="projects/for-pets.html"
-                                    class="text-link"
-                            >
-                                프로젝트 상세 보기
-                                <span>→</span>
-                            </a>
-
-                            <a
-                                    href="https://github.com/Housekeeper-for-pets/for-pets-project"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="text-link"
-                            >
-                                GitHub
-                                <span>↗</span>
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-                <!-- Olive Life -->
-                <article class="project-card reveal">
-
-                    <a
-                            href="projects/olive-life.html"
-                            class="project-thumbnail olive-thumbnail project-thumbnail-link"
-                            aria-label="Olive Life 프로젝트 상세 페이지로 이동"
-                    >
-                        <span class="project-index">02</span>
-
-                        <div class="project-symbol">
-                            🌿
-                        </div>
-
-                        <p>OLIVE LIFE</p>
-
-                        <span class="project-view-text">
-                            프로젝트 자세히 보기 →
-                        </span>
-                    </a>
-
-                    <div class="project-content">
-
-                        <p class="project-type">
-                            TEAM PROJECT
-                        </p>
-
-                        <h3>
-                            <a
-                                    href="projects/olive-life.html"
-                                    class="project-title-link"
-                            >
-                                Olive Life
-                            </a>
-                        </h3>
-
-                        <p class="project-description">
-                            상품 검색 쿼리와 인덱스를 개선하고,
-                            AWS 인프라 구성과 GitHub Actions 기반
-                            배포 자동화를 경험한 뷰티 커머스 플랫폼입니다.
-                        </p>
-
-                        <div class="tech-tags">
-                            <span>Java</span>
-                            <span>Spring Boot</span>
-                            <span>MySQL</span>
-                            <span>Index</span>
-                            <span>AWS</span>
-                        </div>
-
-                        <div class="project-links">
-
-                            <a
-                                    href="projects/olive-life.html"
-                                    class="text-link"
-                            >
-                                프로젝트 상세 보기
-                                <span>→</span>
-                            </a>
-
-                            <a
-                                    href="https://github.com/olive-life-team/Olive-Life"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="text-link"
-                            >
-                                GitHub
-                                <span>↗</span>
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-                <!-- Payment System -->
-                <article class="project-card reveal">
-
-                    <a
-                            href="projects/payment-system.html"
-                            class="project-thumbnail payment-thumbnail project-thumbnail-link"
-                            aria-label="Payment System 프로젝트 상세 페이지로 이동"
-                    >
-                        <span class="project-index">03</span>
-
-                        <div class="project-symbol">
-                            💳
-                        </div>
-
-                        <p>PAYMENT SYSTEM</p>
-
-                        <span class="project-view-text">
-                            프로젝트 자세히 보기 →
-                        </span>
-                    </a>
-
-                    <div class="project-content">
-
-                        <p class="project-type">
-                            TEAM PROJECT
-                        </p>
-
-                        <h3>
-                            <a
-                                    href="projects/payment-system.html"
-                                    class="project-title-link"
-                            >
-                                Payment System
-                            </a>
-                        </h3>
-
-                        <p class="project-description">
-                            PortOne 기반 결제 준비·승인·취소 API를 구현하고,
-                            중복 승인과 금액 검증, 실패 처리 흐름을 설계한
-                            결제 및 포인트 시스템입니다.
-                        </p>
-
-                        <div class="tech-tags">
-                            <span>PortOne API</span>
-                            <span>Transaction</span>
-                            <span>Spring Boot</span>
-                            <span>MySQL</span>
-                        </div>
-
-                        <div class="project-links">
-
-                            <a
-                                    href="projects/payment-system.html"
-                                    class="text-link"
-                            >
-                                프로젝트 상세 보기
-                                <span>→</span>
-                            </a>
-
-                            <a
-                                    href="https://github.com/giljung8228/payment-system-project"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="text-link"
-                            >
-                                GitHub
-                                <span>↗</span>
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-                <!-- LogiTalk -->
-                <article class="project-card reveal">
-
-                    <a
-                            href="projects/logitalk.html"
-                            class="project-thumbnail logitalk-thumbnail project-thumbnail-link"
-                            aria-label="LogiTalk 프로젝트 상세 페이지로 이동"
-                    >
-                        <span class="project-index">04</span>
-
-                        <div class="project-symbol">
-                            💬
-                        </div>
-
-                        <p>LOGITALK</p>
-
-                        <span class="project-view-text">
-                            프로젝트 자세히 보기 →
-                        </span>
-                    </a>
-
-                    <div class="project-content">
-
-                        <p class="project-type">
-                            CAPSTONE PROJECT
-                        </p>
-
-                        <h3>
-                            <a
-                                    href="projects/logitalk.html"
-                                    class="project-title-link"
-                            >
-                                LogiTalk
-                            </a>
-                        </h3>
-
-                        <p class="project-description">
-                            WebSocket 기반 실시간 메시지 송수신과
-                            Spring Security 기반 사용자 인증을 구현한
-                            캡스톤 채팅 서비스입니다.
-                        </p>
-
-                        <div class="tech-tags">
-                            <span>WebSocket</span>
-                            <span>Spring Security</span>
-                            <span>Thymeleaf</span>
-                            <span>MySQL</span>
-                        </div>
-
-                        <div class="project-links">
-
-                            <a
-                                    href="projects/logitalk.html"
-                                    class="text-link"
-                            >
-                                프로젝트 상세 보기
-                                <span>→</span>
-                            </a>
-
-                            <a
-                                    href="https://github.com/giljung8228/Logitalk"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="text-link"
-                            >
-                                GitHub
-                                <span>↗</span>
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Experience -->
-    <section id="experience" class="section experience">
-        <div class="container">
-
-            <div class="section-heading reveal">
-
-                <p class="section-label">
-                    GROWTH JOURNEY
-                </p>
-
-                <h2>
-                    프로젝트를 거치며 확장해온<br>
-                    백엔드 개발 경험입니다.
-                </h2>
-
-                <p>
-                    실시간 통신 구현에서 시작해 결제 정합성,
-                    검색 성능 개선, 동시성 제어와 운영 환경 구축까지
-                    프로젝트마다 해결할 수 있는 문제의 범위를 넓혀왔습니다.
-                </p>
-
-            </div>
-
-            <div class="timeline">
-
-                <!-- LogiTalk -->
-                <article class="timeline-item reveal">
-
-                    <div class="timeline-date">
-                        LogiTalk
-                    </div>
-
-                    <div class="timeline-marker"></div>
-
-                    <div class="timeline-content">
-
-                        <p class="timeline-category">
-                            REAL-TIME COMMUNICATION
-                        </p>
-
-                        <h3>실시간 통신과 인증의 기초</h3>
-
-                        <p>
-                            WebSocket 기반 채팅과 Spring Security 인증을 구현하며
-                            요청·응답 방식과 다른 실시간 통신 구조를 경험했습니다.
-                        </p>
-
-                    </div>
-
-                </article>
-
-                <!-- Payment System -->
-                <article class="timeline-item reveal">
-
-                    <div class="timeline-date">
-                        Payment
-                    </div>
-
-                    <div class="timeline-marker"></div>
-
-                    <div class="timeline-content">
-
-                        <p class="timeline-category">
-                            DATA CONSISTENCY
-                        </p>
-
-                        <h3>결제 정합성과 실패 처리</h3>
-
-                        <p>
-                            PortOne 외부 결제 API를 연동하고 결제 금액 검증,
-                            중복 승인 방지와 실패 처리 흐름을 설계했습니다.
-                        </p>
-
-                    </div>
-
-                </article>
-
-                <!-- Olive Life -->
-                <article class="timeline-item reveal">
-
-                    <div class="timeline-date">
-                        Olive Life
-                    </div>
-
-                    <div class="timeline-marker"></div>
-
-                    <div class="timeline-content">
-
-                        <p class="timeline-category">
-                            PERFORMANCE & DEVOPS
-                        </p>
-
-                        <h3>검색 성능과 배포 환경 개선</h3>
-
-                        <p>
-                            상품 검색 쿼리와 인덱스를 분석하고,
-                            Docker·AWS·GitHub Actions를 활용해
-                            실행 및 배포 환경을 구성했습니다.
-                        </p>
-
-                    </div>
-
-                </article>
-
-                <!-- For Pets -->
-                <article class="timeline-item reveal">
-
-                    <div class="timeline-date">
-                        For Pets
-                    </div>
-
-                    <div class="timeline-marker"></div>
-
-                    <div class="timeline-content">
-
-                        <p class="timeline-category">
-                            CONCURRENCY & OPERATIONS
-                        </p>
-
-                        <h3>동시성과 성능 문제의 종합 적용</h3>
-
-                        <p>
-                            쿠폰 발급 락 전략을 비교하고,
-                            멀티 서버 실시간 채팅과 인증·인가를 구현했으며
-                            k6와 Grafana를 활용해 시스템 한계를 분석했습니다.
-                        </p>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="section contact">
-        <div class="container contact-container">
-
-            <div class="contact-copy reveal">
-
-                <p class="section-label">
-                    CONTACT
-                </p>
-
-                <h2>
-                    함께 성장할 기회를<br>
-                    기다리고 있습니다.
-                </h2>
-
-                <p>
-                    프로젝트와 채용 관련 문의는 이메일로 보내주세요.
-                    확인 후 가능한 빠르게 답변드리겠습니다.
-                </p>
-
-            </div>
-
-            <div class="contact-links reveal">
-
-                <a
-                        href="mailto:choegiljung51@gmail.com"
-                        class="contact-card"
-                >
-                    <div>
-                        <span class="contact-label">EMAIL</span>
-                        <strong>choegiljung51@gmail.com</strong>
-                    </div>
-
-                    <span class="contact-arrow">↗</span>
-                </a>
-
-                <a
-                        href="https://github.com/giljung8228"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="contact-card"
-                >
-                    <div>
-                        <span class="contact-label">GITHUB</span>
-                        <strong>github.com/giljung8228</strong>
-                    </div>
-
-                    <span class="contact-arrow">↗</span>
-                </a>
-
-                <a
-                        href="#"
-                        class="contact-card disabled-link"
-                        aria-disabled="true"
-                >
-                    <div>
-                        <span class="contact-label">BLOG</span>
-                        <strong>기술 블로그 준비 중</strong>
-                    </div>
-
-                    <span class="contact-arrow">—</span>
-                </a>
-
-            </div>
-
-        </div>
-    </section>
-
-</main>
-
-<!-- 하단 -->
-<footer class="footer">
-    <div class="container footer-inner">
-
-        <p>
-            © <span id="currentYear"></span> Giljung Choi.
-            All rights reserved.
-        </p>
-
-        <a href="#home">
-            Back to top ↑
-        </a>
-
-    </div>
-</footer>
-
-<script src="js/main.js"></script>
-</body>
+        				</aside>
+        			</div>
+        			<div class="col-lg-2">
+        				<aside class="f_widget social_widget">
+        					<div class="f_title">
+        						<h3>Follow Me</h3>
+        					</div>
+        					<p>Let us be social</p>
+        					<ul class="list">
+        						<li><a href="#"><i class="fa fa-facebook"></i></a></li>
+        						<li><a href="#"><i class="fa fa-twitter"></i></a></li>
+        						<li><a href="#"><i class="fa fa-dribbble"></i></a></li>
+        						<li><a href="#"><i class="fa fa-behance"></i></a></li>
+        					</ul>
+        				</aside>
+        			</div>
+        		</div>
+        	</div>
+        </footer>
+        <!--================End Footer Area =================-->
+        
+        
+        
+        
+        
+        <!-- Optional JavaScript -->
+        <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+        <script src="js/jquery-3.2.1.min.js"></script>
+        <script src="js/popper.js"></script>
+        <script src="js/bootstrap.min.js"></script>
+        <script src="js/stellar.js"></script>
+        <script src="vendors/lightbox/simpleLightbox.min.js"></script>
+        <script src="vendors/nice-select/js/jquery.nice-select.min.js"></script>
+        <script src="vendors/isotope/imagesloaded.pkgd.min.js"></script>
+        <script src="vendors/isotope/isotope-min.js"></script>
+        <script src="vendors/owl-carousel/owl.carousel.min.js"></script>
+        <script src="js/jquery.ajaxchimp.min.js"></script>
+        <script src="vendors/counter-up/jquery.waypoints.min.js"></script>
+        <script src="vendors/counter-up/jquery.counterup.min.js"></script>
+        <script src="js/mail-script.js"></script>
+        <!--gmaps Js-->
+        <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCjCGmQ0Uq4exrzdcL6rvxywDDOvfAu6eE"></script>
+        <script src="js/gmaps.min.js"></script>
+        <script src="js/theme.js"></script>
+    </body>
 </html>
