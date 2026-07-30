@@ -2,7 +2,11 @@
 <html lang="ko">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+    >
 
     <meta
             name="description"
@@ -11,11 +15,21 @@
 
     <title>LogiTalk | 최길중 포트폴리오</title>
 
-    <link rel="stylesheet" href="../css/font-awesome.min.css">
-    <link rel="stylesheet" href="../css/project.css">
+    <link
+            rel="stylesheet"
+            href="../css/font-awesome.min.css"
+    >
 
-    <!-- LogiTalk 전용 색상 -->
+    <link
+            rel="stylesheet"
+            href="../css/project.css"
+    >
+
     <style>
+        /* =========================================================
+           LOGITALK THEME
+        ========================================================= */
+
         body.logitalk-page {
             --blue: #615fe7;
             --blue-soft: #f0f1ff;
@@ -42,14 +56,35 @@
             object-fit: contain;
         }
 
+        /* =========================================================
+           LOGITALK WIDE LAYOUT
+        ========================================================= */
+
+        @media (min-width: 1200px) {
+            .logitalk-page .project-layout {
+                width: min(1620px, calc(100% - 48px));
+                grid-template-columns: 220px minmax(0, 1fr);
+                gap: 42px;
+            }
+
+            .logitalk-page .project-content {
+                width: 100%;
+                max-width: none;
+            }
+        }
+
+        /* =========================================================
+           SERVICE FLOW
+        ========================================================= */
+
         .logitalk-flow {
             display: grid;
             grid-template-columns:
-                minmax(130px, 1fr)
-                60px
-                minmax(190px, 1.3fr)
-                60px
-                minmax(150px, 1fr);
+            minmax(130px, 1fr)
+            60px
+            minmax(190px, 1.3fr)
+            60px
+            minmax(150px, 1fr);
             gap: 12px;
             align-items: center;
             margin: 28px 0;
@@ -72,6 +107,7 @@
             margin-bottom: 7px;
             color: #0a1730;
             font-size: 18px;
+            font-weight: 900;
         }
 
         .logitalk-flow-box span {
@@ -86,56 +122,119 @@
             text-align: center;
         }
 
-        .feedback-example {
-            margin-top: 28px;
-            padding: 30px;
-            border: 1px solid #dfe3ef;
-            border-radius: 18px;
-            background: #fafbff;
+        /* =========================================================
+           LOGITALK SCREENSHOTS
+        ========================================================= */
+
+        .logitalk-screenshot-grid {
+            display: grid;
+            width: 100%;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 30px;
         }
 
-        .feedback-score {
-            display: flex;
-            align-items: flex-end;
-            gap: 8px;
-            margin-bottom: 24px;
-        }
-
-        .feedback-score strong {
-            color: #615fe7;
-            font-size: 52px;
-            line-height: 1;
-        }
-
-        .feedback-score span {
-            color: #687386;
-            font-size: 20px;
-        }
-
-        .feedback-row {
-            margin-bottom: 18px;
-            padding-bottom: 18px;
-            border-bottom: 1px solid #e4e7ef;
-        }
-
-        .feedback-row:last-child {
-            margin-bottom: 0;
-            padding-bottom: 0;
-            border-bottom: 0;
-        }
-
-        .feedback-row strong {
-            display: block;
-            margin-bottom: 6px;
-            color: #0a1730;
-            font-size: 17px;
-        }
-
-        .feedback-row p {
+        .logitalk-screenshot {
+            width: 100%;
+            min-width: 0;
             margin: 0;
-            color: #566174;
+            overflow: hidden;
+            border: 1px solid #dde2ec;
+            border-radius: 18px;
+            background: #ffffff;
+            box-shadow: 0 14px 34px rgba(36, 42, 96, 0.08);
+            transition:
+                    transform 0.2s ease,
+                    box-shadow 0.2s ease;
+        }
+
+        .logitalk-screenshot:hover {
+            box-shadow: 0 20px 42px rgba(36, 42, 96, 0.13);
+            transform: translateY(-4px);
+        }
+
+        .logitalk-screenshot-image {
+            display: flex;
+            width: 100%;
+            aspect-ratio: 3 / 2;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 0;
+            border-bottom: 1px solid #e5e8f0;
+            background: #f5f6fb;
+        }
+
+        .logitalk-screenshot-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logitalk-screenshot figcaption {
+            display: grid;
+            grid-template-columns: 40px minmax(0, 1fr);
+            gap: 14px;
+            padding: 22px 24px 24px;
+        }
+
+        .screenshot-number {
+            display: inline-flex;
+            width: 38px;
+            height: 38px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background: #eceeff;
+            color: #5d57db;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .logitalk-screenshot figcaption strong {
+            display: block;
+            margin-bottom: 7px;
+            color: #0a1730;
+            font-size: 20px;
+            font-weight: 900;
+            line-height: 1.4;
+        }
+
+        .logitalk-screenshot figcaption p {
+            margin: 0;
+            color: #5c6678;
             font-size: 15px;
             line-height: 1.8;
+        }
+
+        /* =========================================================
+           TABLET
+        ========================================================= */
+
+        @media (max-width: 900px) {
+            .logitalk-screenshot-grid {
+                gap: 22px;
+            }
+
+            .logitalk-screenshot figcaption {
+                grid-template-columns: 34px minmax(0, 1fr);
+                gap: 12px;
+                padding: 20px;
+            }
+
+            .screenshot-number {
+                width: 34px;
+                height: 34px;
+            }
+
+            .logitalk-screenshot figcaption strong {
+                font-size: 18px;
+            }
+
+            .logitalk-screenshot figcaption p {
+                font-size: 14px;
+            }
         }
 
         @media (max-width: 800px) {
@@ -147,6 +246,34 @@
                 transform: rotate(90deg);
             }
         }
+
+        /* =========================================================
+           MOBILE
+        ========================================================= */
+
+        @media (max-width: 720px) {
+            .logitalk-screenshot-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logitalk-screenshot-image {
+                aspect-ratio: 3 / 2;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logitalk-screenshot-grid {
+                gap: 18px;
+            }
+
+            .logitalk-screenshot {
+                border-radius: 14px;
+            }
+
+            .logitalk-screenshot figcaption {
+                padding: 18px 16px;
+            }
+        }
     </style>
 </head>
 
@@ -154,7 +281,10 @@
 
 <header class="project-header">
     <div class="project-header-inner">
-        <a class="project-brand" href="../index.html#home">
+        <a
+                class="project-brand"
+                href="../index.html#home"
+        >
             <span class="brand-mark">GJ</span>
             <span>CHOI GILJUNG</span>
         </a>
@@ -183,7 +313,10 @@
     <!-- =====================================================
          상단 프로젝트 소개
     ====================================================== -->
-    <section class="project-intro" id="overview">
+    <section
+            class="project-intro"
+            id="overview"
+    >
         <div class="project-intro-inner">
             <h1>LogiTalk</h1>
 
@@ -195,7 +328,7 @@
             <p class="project-intro-meta">
                 2025.09 ~ 2025.11
                 &nbsp;&nbsp;·&nbsp;&nbsp;
-                개인 프로젝트
+                캡스톤 프로젝트
                 &nbsp;&nbsp;·&nbsp;&nbsp;
                 백엔드·프론트엔드 구현
             </p>
@@ -223,6 +356,7 @@
                             class="fa fa-github"
                             aria-hidden="true"
                     ></i>
+
                     GitHub 저장소
                 </a>
 
@@ -234,6 +368,7 @@
                             class="fa fa-arrow-left"
                             aria-hidden="true"
                     ></i>
+
                     프로젝트 목록
                 </a>
             </div>
@@ -556,71 +691,228 @@
                     <ul class="simple-list compact">
                         <li>
                             <strong>토론 주제 선택</strong>
+
                             사용자가 토론할 주제를 선택하고
                             자신의 의견을 입력합니다.
                         </li>
 
                         <li>
                             <strong>AI 반론 생성</strong>
+
                             OpenAI API가 사용자의 주장에 대한
                             반대 의견을 생성합니다.
                         </li>
 
                         <li>
                             <strong>자동 점수 산출</strong>
+
                             전체 토론 내용을 분석해
                             종합 점수를 제공합니다.
                         </li>
 
                         <li>
                             <strong>전체 평가</strong>
+
                             논리 전개와 표현에 대한
                             종합적인 피드백을 제공합니다.
                         </li>
 
                         <li>
                             <strong>문장별 개선</strong>
+
                             각 문장의 문제점과
                             구체적인 개선 방향을 제공합니다.
                         </li>
 
                         <li>
                             <strong>토론 이력</strong>
+
                             회원별 토론 결과를 저장하고
                             과거 학습 기록을 조회합니다.
                         </li>
                     </ul>
 
                     <h3 class="sub-title">
-                        4.3 피드백 화면 구성
+                        4.3 주요 화면
                     </h3>
 
-                    <div class="feedback-example">
-                        <div class="feedback-score">
-                            <strong>85</strong>
-                            <span>/ 100</span>
-                        </div>
+                    <p class="image-description">
+                        로그인부터 주제 선택, AI 토론,
+                        사이트 리뷰와 토론 피드백까지 실제 서비스 화면입니다.
+                    </p>
 
-                        <div class="feedback-row">
-                            <strong>전체 평가</strong>
+                    <div class="logitalk-screenshot-grid">
 
-                            <p>
-                                주장의 방향이 명확하고 근거가 연결되어 있지만,
-                                일부 문장에서 구체적인 예시를 보완하면
-                                설득력을 높일 수 있습니다.
-                            </p>
-                        </div>
+                        <!-- 1. 로그인 -->
+                        <figure class="logitalk-screenshot">
+                            <div class="logitalk-screenshot-image">
+                                <img
+                                        src="../img/logitalk/login.png"
+                                        alt="LogiTalk 로그인 화면"
+                                        loading="lazy"
+                                >
+                            </div>
 
-                        <div class="feedback-row">
-                            <strong>문장별 피드백</strong>
+                            <figcaption>
+            <span class="screenshot-number">
+                01
+            </span>
 
-                            <p>
-                                원문과 개선 문장을 함께 보여주고,
-                                표현·문법·논리 측면에서
-                                수정이 필요한 이유를 제공합니다.
-                            </p>
-                        </div>
+                                <div>
+                                    <strong>
+                                        로그인
+                                    </strong>
+
+                                    <p>
+                                        이메일과 비밀번호로 로그인하고,
+                                        회원가입과 계정 찾기 기능으로 이동합니다.
+                                    </p>
+                                </div>
+                            </figcaption>
+                        </figure>
+
+                        <!-- 2. 토론 주제 선택 -->
+                        <figure class="logitalk-screenshot">
+                            <div class="logitalk-screenshot-image">
+                                <img
+                                        src="../img/logitalk/topic-select.png"
+                                        alt="LogiTalk 토론 주제 선택 화면"
+                                        loading="lazy"
+                                >
+                            </div>
+
+                            <figcaption>
+            <span class="screenshot-number">
+                02
+            </span>
+
+                                <div>
+                                    <strong>
+                                        토론 주제 선택
+                                    </strong>
+
+                                    <p>
+                                        토론 목록에서 주제를 선택하고,
+                                        AI와 토론을 시작하기 전 주제 내용을 확인합니다.
+                                    </p>
+                                </div>
+                            </figcaption>
+                        </figure>
+
+                        <!-- 3. 토론 화면 1 -->
+                        <figure class="logitalk-screenshot">
+                            <div class="logitalk-screenshot-image">
+                                <img
+                                        src="../img/logitalk/debate-01.png"
+                                        alt="LogiTalk 토론 설정 화면"
+                                        loading="lazy"
+                                >
+                            </div>
+
+                            <figcaption>
+            <span class="screenshot-number">
+                03
+            </span>
+
+                                <div>
+                                    <strong>
+                                        토론 화면 1
+                                    </strong>
+
+                                    <p>
+                                        토론 난이도와 주제를 입력하고,
+                                        찬성 또는 반대 입장을 선택해 토론 조건을 설정합니다.
+                                    </p>
+                                </div>
+                            </figcaption>
+                        </figure>
+
+                        <!-- 4. 토론 화면 2 -->
+                        <figure class="logitalk-screenshot">
+                            <div class="logitalk-screenshot-image">
+                                <img
+                                        src="../img/logitalk/debate-02.png"
+                                        alt="LogiTalk AI 토론 진행 화면"
+                                        loading="lazy"
+                                >
+                            </div>
+
+                            <figcaption>
+            <span class="screenshot-number">
+                04
+            </span>
+
+                                <div>
+                                    <strong>
+                                        토론 화면 2
+                                    </strong>
+
+                                    <p>
+                                        GPT가 반대 입장에서 주장을 제시하고,
+                                        사용자는 자신의 근거를 입력하며 토론을 이어갑니다.
+                                    </p>
+                                </div>
+                            </figcaption>
+                        </figure>
+
+                        <!-- 5. 사이트 리뷰 -->
+                        <figure class="logitalk-screenshot">
+                            <div class="logitalk-screenshot-image">
+                                <img
+                                        src="../img/logitalk/review.png"
+                                        alt="LogiTalk 사이트 리뷰 화면"
+                                        loading="lazy"
+                                >
+                            </div>
+
+                            <figcaption>
+            <span class="screenshot-number">
+                05
+            </span>
+
+                                <div>
+                                    <strong>
+                                        사이트 리뷰
+                                    </strong>
+
+                                    <p>
+                                        토론 종료 후 별점과 이용 후기를 작성해
+                                        서비스 이용 경험을 평가합니다.
+                                    </p>
+                                </div>
+                            </figcaption>
+                        </figure>
+
+                        <!-- 6. 토론 피드백 -->
+                        <figure class="logitalk-screenshot">
+                            <div class="logitalk-screenshot-image">
+                                <img
+                                        src="../img/logitalk/feedback.png"
+                                        alt="LogiTalk 토론 점수와 AI 피드백 화면"
+                                        loading="lazy"
+                                >
+                            </div>
+
+                            <figcaption>
+            <span class="screenshot-number">
+                06
+            </span>
+
+                                <div>
+                                    <strong>
+                                        토론 피드백
+                                    </strong>
+
+                                    <p>
+                                        전체 토론 점수와 AI 총평을 확인하고,
+                                        논리 전개와 표현의 개선 방향을 확인합니다.
+                                    </p>
+                                </div>
+                            </figcaption>
+                        </figure>
+
                     </div>
+
                 </section>
 
                 <!-- =====================================================
@@ -792,6 +1084,7 @@
                         </a>
                     </div>
                 </section>
+
             </article>
         </div>
     </section>
