@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description"
+          content="For Pets 프로젝트 상세 페이지 - 백엔드 개발자 최길중 포트폴리오">
+    <title>For Pets | 최길중 포트폴리오</title>
+
+    <link rel="stylesheet" href="../css/font-awesome.min.css">
+    <link rel="stylesheet" href="../css/project.css">
+</head>
+
+<body>
+<header class="project-header">
+    <div class="project-header-inner">
+        <a class="project-brand" href="../index.html#home">
+            <span class="brand-mark">GJ</span>
+            <span>CHOI GILJUNG</span>
+        </a>
+
+        <nav class="project-header-nav" aria-label="프로젝트 페이지 메뉴">
+            <a href="../index.html#projects">Projects</a>
+            <a href="https://github.com/Housekeeper-for-pets/for-pets-project"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- 프로젝트 상단 소개 -->
+    <section class="project-intro" id="overview">
+        <div class="project-intro-inner">
+            <h1>For Pets</h1>
+
+            <p class="project-intro-description">
+                반려동물 보호자와 펫시터를 연결하고,<br>
+                매칭부터 예약·결제·실시간 채팅까지 제공하는 백엔드 플랫폼
+            </p>
+
+            <p class="project-intro-meta">
+                2026.05 ~ 2026.06&nbsp;&nbsp;·&nbsp;&nbsp;백엔드 5명&nbsp;&nbsp;·&nbsp;&nbsp;팀장
+            </p>
+
+            <div class="project-tags" aria-label="핵심 기술">
+                <span>Spring Boot</span>
+                <span>MySQL</span>
+                <span>Redis</span>
+                <span>Redisson</span>
+                <span>WebSocket</span>
+                <span>k6</span>
+            </div>
+
+            <div class="project-intro-actions">
+                <a class="project-button"
+                   href="https://github.com/Housekeeper-for-pets/for-pets-project"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fa fa-github" aria-hidden="true"></i>
+                    GitHub 저장소
+                </a>
+
+                <a class="project-button secondary" href="../index.html#projects">
+                    <i class="fa fa-arrow-left" aria-hidden="true"></i>
+                    프로젝트 목록
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 본문 -->
+    <section class="project-document">
+        <div class="project-layout">
+            <aside class="project-sidebar">
+                <nav class="project-toc" aria-label="프로젝트 목차">
+                    <p class="toc-title">목차</p>
+
+                    <a href="#overview-section">1. 프로젝트 소개</a>
+                    <a href="#role">2. 담당 역할</a>
+                    <a href="#stack">3. 기술 스택</a>
+                    <a href="#architecture">4. 아키텍처와 주요 기능</a>
+                    <a href="#decisions">5. 기술적 의사결정</a>
+                    <a href="#retrospective">6. 결과 및 회고</a>
+                </nav>
+            </aside>
+
+            <article class="project-content">
+                <div class="project-cover">
+                    <img src="../img/for-pets/cover.png"
+                         alt="For Pets 프로젝트 대표 이미지">
+                </div>
+
+                <section class="content-section" id="overview-section">
+                    <h2><span>1.</span> 프로젝트 소개</h2>
+
+                    <p class="section-lead">
+                        보호자와 펫시터의 매칭, 예약, 결제, 쿠폰, 채팅 흐름을
+                        하나의 서비스 안에서 연결했습니다.
+                    </p>
+
+                    <p>
+                        팀장으로서 역할 분배와 일정 조율을 담당했으며,
+                        인증·인가, 실시간 채팅, 쿠폰 도메인과 동시성 제어를 구현했습니다.
+                        정상 흐름만 확인하지 않고 동시 요청과 멀티 인스턴스 환경에서
+                        다시 발생할 수 있는 문제를 재현하고 검증했습니다.
+                    </p>
+
+                    <h3 class="sub-title">서비스 데이터 구조</h3>
+
+                    <div class="architecture-image erd-image">
+                        <img src="../img/for-pets/ERD.png"
+                             alt="For Pets ERD">
+                    </div>
+
+                    <p class="image-description">
+                        회원, 반려동물, 펫시터, 예약, 결제, 쿠폰, 채팅 도메인의 관계를
+                        ERD로 정리했습니다.
+                    </p>
+                </section>
+
+                <section class="content-section" id="role">
+                    <h2><span>2.</span> 담당 역할</h2>
+
+                    <ul class="simple-list">
+                        <li>
+                            <strong>인증·인가</strong>
+                            <span>
+                                Spring Security와 JWT를 기반으로 인증 흐름을 구현하고,
+                                보호자·시터·관리자 역할에 따라 API 접근 권한을 분리했습니다.
+                            </span>
+                        </li>
+                        <li>
+                            <strong>실시간 채팅</strong>
+                            <span>
+                                WebSocket·STOMP 기반 채팅을 구현하고,
+                                Redis Pub/Sub으로 멀티 인스턴스 간 메시지를 전달했습니다.
+                            </span>
+                        </li>
+                        <li>
+                            <strong>쿠폰·동시성 제어</strong>
+                            <span>
+                                쿠폰 발급·사용·복원 기능과
+                                No Lock·낙관적 락·비관적 락·분산 락 비교를 담당했습니다.
+                            </span>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="content-section" id="stack">
+                    <h2><span>3.</span> 기술 스택</h2>
+
+                    <div class="stack-groups">
+                        <div>
+                            <strong>Backend</strong>
+                            <p>Java 21 · Spring Boot 3.5.14 · Spring Data JPA · QueryDSL 5.1.0</p>
+                        </div>
+                        <div>
+                            <strong>Security</strong>
+                            <p>Spring Security · JJWT 0.12.6</p>
+                        </div>
+                        <div>
+                            <strong>Database</strong>
+                            <p>MySQL 8.4 · Redis 7 · Redisson 3.27.2</p>
+                        </div>
+                        <div>
+                            <strong>Realtime</strong>
+                            <p>WebSocket · STOMP · Redis Pub/Sub</p>
+                        </div>
+                        <div>
+                            <strong>Test &amp; Monitoring</strong>
+                            <p>JUnit · k6 · Prometheus · Grafana</p>
+                        </div>
+                        <div>
+                            <strong>Infrastructure</strong>
+                            <p>Docker · Nginx · AWS · GitHub Actions</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="content-section" id="architecture">
+                    <h2><span>4.</span> 아키텍처와 주요 기능</h2>
+
+                    <h3 class="sub-title">4.1 AWS 시스템 아키텍처</h3>
+
+                    <div class="architecture-image aws-image">
+                        <img src="../img/for-pets/aws-architecture.png"
+                             alt="For Pets AWS 시스템 아키텍처">
+                    </div>
+
+                    <p class="image-description">
+                        Nginx를 통해 여러 Spring Boot 인스턴스로 요청을 전달하고,
+                        MySQL과 Redis를 공용 저장소로 사용했습니다.
+                        실시간 채팅은 Redis Pub/Sub을 통해 서버 간 메시지를 공유합니다.
+                    </p>
+
+                    <h3 class="sub-title">4.2 주요 기능</h3>
+
+                    <ul class="simple-list compact">
+                        <li><strong>매칭·예약</strong> 보호자가 펫시터를 찾고 예약을 신청하며, 시터가 예약을 승인하거나 거절합니다.</li>
+                        <li><strong>쿠폰</strong> 쿠폰 발급·사용·복원 흐름을 구현하고 동시 요청에서도 재고 정합성을 유지합니다.</li>
+                        <li><strong>실시간 채팅</strong> 예약 관계를 기반으로 채팅방을 만들고 WebSocket·STOMP로 메시지를 주고받습니다.</li>
+                        <li><strong>인증·권한</strong> JWT로 사용자를 인증하고 역할에 따라 API 접근 권한을 분리했습니다.</li>
+                    </ul>
+                </section>
+
+                <section class="content-section" id="decisions">
+                    <h2><span>5.</span> 기술적 의사결정</h2>
+
+                    <article class="troubleshooting">
+                        <h3>락 전략 4종 비교를 통한 Redisson 분산 락 선정</h3>
+
+                        <h4 class="decision-label">[문제]</h4>
+                        <p>
+                            재고가 100개인 쿠폰에 300개의 동시 요청을 보내자,
+                            실제 재고보다 많은 쿠폰이 발급됐습니다.
+                        </p>
+
+                        <h4 class="decision-label">[기술적 의사결정]</h4>
+                        <p>
+                            No Lock·낙관적 락·비관적 락·Redisson 분산 락을
+                            동일한 k6 부하 조건에서 비교했습니다.
+                            정합성뿐 아니라 처리량, 응답시간, 실패율과
+                            HikariCP pending을 함께 확인했습니다.
+                        </p>
+
+                        <h4 class="decision-label">[결과]</h4>
+                        <ul>
+                            <li>쿠폰 초과 발급 300건 → 0건</li>
+                            <li>VU 325까지 재고 수량과 발급 수량 일치</li>
+                            <li>HikariCP pending 0, HTTP 500 에러 0건</li>
+                        </ul>
+                    </article>
+
+                    <article class="troubleshooting">
+                        <h3>Redis Pub/Sub 기반 멀티 서버 채팅</h3>
+
+                        <h4 class="decision-label">[문제]</h4>
+                        <p>
+                            Spring SimpleBroker는 인스턴스 메모리에서 동작하기 때문에
+                            서로 다른 서버에 연결된 사용자 간 메시지를 공유할 수 없었습니다.
+                        </p>
+
+                        <h4 class="decision-label">[기술적 의사결정]</h4>
+                        <p>
+                            메시지를 DB에 먼저 저장한 뒤 Redis에 발행하고,
+                            각 서버의 Subscriber가 메시지를 수신해
+                            로컬 구독자에게 전달하도록 역할을 분리했습니다.
+                        </p>
+
+                        <h4 class="decision-label">[결과]</h4>
+                        <p>
+                            접속한 서버와 관계없이
+                            멀티 인스턴스 사용자 간 실시간 메시지 전달을 검증했습니다.
+                        </p>
+                    </article>
+
+                    <article class="troubleshooting">
+                        <h3>채팅방 목록 N+1·Lost Update·메모리 페이징 개선</h3>
+
+                        <h4 class="decision-label">[문제]</h4>
+                        <p>
+                            unreadCount와 상대 회원 정보를 채팅방별로 조회해 N+1이 발생했고,
+                            전체 데이터를 메모리에서 정렬·페이징했습니다.
+                        </p>
+
+                        <h4 class="decision-label">[기술적 의사결정]</h4>
+                        <p>
+                            Projection과 배치 조회를 적용하고,
+                            DB 정렬·커서 페이징과 lastMessageId 조건부 UPDATE를 사용했습니다.
+                        </p>
+
+                        <h4 class="decision-label">[결과]</h4>
+                        <p>
+                            N+1과 전체 데이터의 메모리 로드를 제거하고,
+                            동시 메시지 저장 시 마지막 메시지 상태의 일관성을 확보했습니다.
+                        </p>
+                    </article>
+                </section>
+
+                <section class="content-section" id="retrospective">
+                    <h2><span>6.</span> 결과 및 회고</h2>
+
+                    <p class="section-lead">
+                        같은 정합성을 보장하는 방법이라도
+                        처리량, 응답시간, DB 커넥션 점유와 실패 방식은 달랐습니다.
+                    </p>
+
+                    <p>
+                        동시성 문제는 데이터가 맞는지만 확인해서는 충분하지 않았습니다.
+                        기술 선택은 익숙함이나 이름이 아니라
+                        같은 조건에서 재현하고 측정한 결과를 기준으로 해야 한다는 것을 배웠습니다.
+                    </p>
+
+                    <div class="bottom-actions">
+                        <a class="project-button"
+                           href="https://github.com/Housekeeper-for-pets/for-pets-project"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            GitHub에서 코드 보기
+                        </a>
+
+                        <a class="project-button secondary" href="../index.html#projects">
+                            다른 프로젝트 보기
+                        </a>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer class="project-footer">
+    <div>
+        <p>© <span id="currentYear"></span> Choi Giljung.</p>
+        <a href="#overview">맨 위로</a>
+    </div>
+</footer>
+
+<script>
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+    const tocLinks = document.querySelectorAll(".project-toc a");
+    const sections = [...tocLinks]
+        .map(link => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            tocLinks.forEach(link => link.classList.remove("active"));
+
+            const activeLink = document.querySelector(
+                `.project-toc a[href="#${entry.target.id}"]`
+            );
+
+            if (activeLink) {
+                activeLink.classList.add("active");
+            }
+        });
+    }, {
+        rootMargin: "-25% 0px -65% 0px"
+    });
+
+    sections.forEach(section => observer.observe(section));
+</script>
+</body>
+</html>
