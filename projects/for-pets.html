@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+            name="description"
+            content="최길중의 For Pets 프로젝트 상세 포트폴리오입니다."
+    >
+
+    <title>For Pets | 최길중 포트폴리오</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/project.css">
+</head>
+
+<body>
+
+<!-- 상단 메뉴 -->
+<header class="project-header">
+    <div class="container project-header-inner">
+
+        <a href="../index.html" class="logo">
+            GILJUNG<span>.</span>
+        </a>
+
+        <nav class="project-navigation">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#projects">Projects</a>
+            <a
+                    href="https://github.com/Housekeeper-for-pets/for-pets-project"
+                    target="_blank"
+                    rel="noopener noreferrer"
+            >
+                GitHub
+            </a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+    <!-- 프로젝트 상단 소개 -->
+    <section class="project-hero">
+        <div class="container project-hero-inner">
+
+            <div class="project-hero-content">
+
+                <p class="project-detail-label">
+                    MAIN TEAM PROJECT
+                </p>
+
+                <h1>For Pets</h1>
+
+                <p class="project-detail-summary">
+                    반려동물 보호자와 펫시터를 연결하고,
+                    매칭 신청부터 예약·결제·실시간 채팅까지 지원하는
+                    반려동물 돌봄 플랫폼입니다.
+                </p>
+
+                <div class="project-meta">
+
+                    <div>
+                        <span>기간</span>
+                        <strong>2026.05 ~ 2026.06</strong>
+                    </div>
+
+                    <div>
+                        <span>형태</span>
+                        <strong>팀 프로젝트</strong>
+                    </div>
+
+                    <div>
+                        <span>담당</span>
+                        <strong>인증·인가 · 채팅 · 쿠폰</strong>
+                    </div>
+
+                </div>
+
+                <div class="project-detail-tags">
+                    <span>Java</span>
+                    <span>Spring Boot</span>
+                    <span>Spring Security</span>
+                    <span>Redis</span>
+                    <span>Redisson</span>
+                    <span>WebSocket</span>
+                    <span>k6</span>
+                    <span>Grafana</span>
+                </div>
+
+                <div class="project-hero-links">
+
+                    <a
+                            href="#overview"
+                            class="project-primary-button"
+                    >
+                        프로젝트 살펴보기
+                    </a>
+
+                    <a
+                            href="https://github.com/Housekeeper-for-pets/for-pets-project"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-secondary-button"
+                    >
+                        GitHub Repository ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="project-hero-summary-card">
+
+                <p>PROJECT FOCUS</p>
+
+                <h2>
+                    기능 구현을 넘어<br>
+                    동시 요청과 장애 상황까지 검증했습니다.
+                </h2>
+
+                <ul>
+                    <li>쿠폰 발급 동시성 제어</li>
+                    <li>다중 서버 실시간 채팅</li>
+                    <li>JWT 기반 인증·인가</li>
+                    <li>부하 테스트 및 병목 분석</li>
+                </ul>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 상세 페이지 -->
+    <div class="container project-page-layout">
+
+        <!-- 왼쪽 고정 목차 -->
+        <aside class="project-side-navigation">
+
+            <p class="side-navigation-title">
+                목차
+            </p>
+
+            <div class="side-navigation-divider"></div>
+
+            <a href="#overview">
+                1. 주제 선정 배경
+            </a>
+
+            <a href="#role">
+                2. 담당 역할
+            </a>
+
+            <a href="#stack">
+                3. 기술 스택
+            </a>
+
+            <a href="#architecture">
+                4. 아키텍처 다이어그램
+            </a>
+
+            <a href="#features">
+                5. 주요 기능
+            </a>
+
+            <a href="#troubleshooting">
+                6. 기술적 의사결정 & 트러블슈팅
+            </a>
+
+            <a href="#screenshots">
+                7. 스크린샷 및 테스트 결과
+            </a>
+
+        </aside>
+
+        <!-- 오른쪽 본문 -->
+        <article class="project-detail-content">
+
+            <!-- 대표 이미지 -->
+            <figure class="project-cover-figure">
+
+                <button
+                        type="button"
+                        class="project-cover-button"
+                        data-image="../images/for-pets/cover.png"
+                        data-alt="For Pets 프로젝트 대표 이미지"
+                        aria-label="For Pets 대표 이미지 크게 보기"
+                >
+                    <img
+                            src="../images/for-pets/cover.png"
+                            alt="For Pets 프로젝트 대표 이미지"
+                    >
+
+                    <span class="project-image-overlay">
+                        이미지 크게 보기 ↗
+                    </span>
+                </button>
+
+                <figcaption>
+                    For Pets — 반려동물 케어 매칭 플랫폼
+                </figcaption>
+
+            </figure>
+
+            <!-- 1. 주제 선정 배경 -->
+            <section
+                    id="overview"
+                    class="project-detail-section"
+            >
+
+                <h2 class="numbered-title">
+                    <span>1.</span>
+                    주제 선정 배경
+                </h2>
+
+                <p>
+                    For Pets는 반려동물 보호자와 펫시터를 연결하고,
+                    매칭 신청부터 예약·결제·실시간 채팅까지 지원하는
+                    반려동물 돌봄 플랫폼입니다.
+                </p>
+
+                <p>
+                    반려동물 돌봄 서비스는 예약, 결제, 쿠폰, 채팅처럼
+                    서로 연결된 기능이 많고, 여러 사용자의 요청이
+                    동시에 발생할 수 있습니다.
+                </p>
+
+                <p>
+                    따라서 단순히 기능이 정상적으로 동작하는 것에서
+                    그치지 않고, 동시 요청과 다중 서버 환경에서도
+                    데이터 정합성과 서비스 안정성을 유지하는 것을
+                    핵심 기술적 목표로 설정했습니다.
+                </p>
+
+            </section>
+
+            <!-- 2. 담당 역할 -->
+            <section
+                    id="role"
+                    class="project-detail-section"
+            >
+
+                <h2 class="numbered-title">
+                    <span>2.</span>
+                    담당 역할
+                </h2>
+
+                <p class="section-summary">
+                    인증·인가, 실시간 채팅, 쿠폰 도메인을 담당했습니다.
+                    각 기능의 구현뿐 아니라 예외 상황과 다중 서버 환경,
+                    성능 한계까지 확인하는 데 집중했습니다.
+                </p>
+
+                <div class="detail-card-grid">
+
+                    <article class="detail-card">
+
+                        <span class="detail-card-number">
+                            01
+                        </span>
+
+                        <h3>인증·인가</h3>
+
+                        <p>
+                            Spring Security와 JWT를 활용해
+                            Access Token과 Refresh Token 기반 인증 구조를
+                            구현하고 사용자 역할에 따른 접근 권한을 제어했습니다.
+                        </p>
+
+                    </article>
+
+                    <article class="detail-card">
+
+                        <span class="detail-card-number">
+                            02
+                        </span>
+
+                        <h3>실시간 채팅</h3>
+
+                        <p>
+                            WebSocket과 STOMP를 활용해 채팅 기능을 구현하고,
+                            Redis Pub/Sub을 적용해 다중 서버 간 메시지를
+                            공유할 수 있도록 구성했습니다.
+                        </p>
+
+                    </article>
+
+                    <article class="detail-card">
+
+                        <span class="detail-card-number">
+                            03
+                        </span>
+
+                        <h3>쿠폰 동시성</h3>
+
+                        <p>
+                            No Lock, 낙관적 락, 비관적 락,
+                            Redisson 분산 락을 직접 구현하고
+                            데이터 정합성과 성능을 비교했습니다.
+                        </p>
+
+                    </article>
+
+                    <article class="detail-card">
+
+                        <span class="detail-card-number">
+                            04
+                        </span>
+
+                        <h3>성능 검증</h3>
+
+                        <p>
+                            k6, Prometheus, Grafana를 활용해
+                            처리량과 응답 시간, 실패율,
+                            DB 커넥션 사용량을 분석했습니다.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- 3. 기술 스택 -->
+            <section
+                    id="stack"
+                    class="project-detail-section"
+            >
+
+                <h2 class="numbered-title">
+                    <span>3.</span>
+                    기술 스택
+                </h2>
+
+                <div class="stack-table">
+
+                    <div class="stack-row">
+                        <strong>Backend</strong>
+
+                        <p>
+                            Java, Spring Boot, Spring Data JPA,
+                            QueryDSL, Spring Security
+                        </p>
+                    </div>
+
+                    <div class="stack-row">
+                        <strong>Database</strong>
+
+                        <p>
+                            MySQL, Redis, Redisson
+                        </p>
+                    </div>
+
+                    <div class="stack-row">
+                        <strong>Realtime</strong>
+
+                        <p>
+                            WebSocket, STOMP, Redis Pub/Sub
+                        </p>
+                    </div>
+
+                    <div class="stack-row">
+                        <strong>Test</strong>
+
+                        <p>
+                            JUnit 5, Mockito, k6
+                        </p>
+                    </div>
+
+                    <div class="stack-row">
+                        <strong>Monitoring</strong>
+
+                        <p>
+                            Prometheus, Grafana
+                        </p>
+                    </div>
+
+                    <div class="stack-row">
+                        <strong>Infrastructure</strong>
+
+                        <p>
+                            Docker, Docker Compose, AWS,
+                            GitHub Actions, Nginx
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- 4. 아키텍처 -->
+            <section
+                    id="architecture"
+                    class="project-detail-section"
+            >
+
+                <h2 class="numbered-title">
+                    <span>4.</span>
+                    아키텍처 다이어그램
+                </h2>
+
+                <p class="section-summary">
+                    애플리케이션의 배포 구조와 주요 도메인 간
+                    데이터 관계를 기준으로 전체 시스템을 설계했습니다.
+                    이미지를 누르면 크게 확인할 수 있습니다.
+                </p>
+
+                <!-- 4.1 AWS -->
+                <article class="architecture-block">
+
+                    <div class="subsection-heading">
+
+                        <div>
+                            <p class="subsection-label">
+                                INFRASTRUCTURE
+                            </p>
+
+                            <h3>
+                                4.1 AWS 인프라 아키텍처
+                            </h3>
+                        </div>
+
+                        <span>
+                            클릭하여 확대
+                        </span>
+
+                    </div>
+
+                    <p class="architecture-description">
+                        Cloudflare DNS를 통해 전달된 요청을 Nginx가 수신하고,
+                        Blue·Green 방식으로 구성된 Spring Boot 컨테이너에
+                        전달하도록 구성했습니다.
+                    </p>
+
+                    <p class="architecture-description">
+                        데이터베이스와 Redis는 애플리케이션 영역과 분리하고,
+                        GitHub Actions와 Amazon ECR을 활용해
+                        이미지 빌드와 배포 과정을 자동화했습니다.
+                    </p>
+
+                    <button
+                            type="button"
+                            class="project-image-button"
+                            data-image="../images/for-pets/aws-architecture.png"
+                            data-alt="For Pets AWS 인프라 아키텍처"
+                            aria-label="For Pets AWS 아키텍처 크게 보기"
+                    >
+                        <img
+                                src="../images/for-pets/aws-architecture.png"
+                                alt="For Pets AWS 인프라 아키텍처"
+                                class="project-detail-image"
+                        >
+
+                        <span class="project-image-overlay">
+                            이미지 크게 보기 ↗
+                        </span>
+                    </button>
+
+                    <div class="architecture-points">
+
+                        <article>
+                            <strong>Blue·Green 배포</strong>
+
+                            <p>
+                                두 애플리케이션 컨테이너를 교대로 배포해
+                                배포 중 서비스 중단 시간을 줄였습니다.
+                            </p>
+                        </article>
+
+                        <article>
+                            <strong>데이터 저장소 분리</strong>
+
+                            <p>
+                                RDS와 ElastiCache를 별도 영역에 배치해
+                                외부 접근 범위를 제한했습니다.
+                            </p>
+                        </article>
+
+                        <article>
+                            <strong>모니터링 구성</strong>
+
+                            <p>
+                                Prometheus와 Grafana를 통해
+                                애플리케이션 지표를 수집하고 확인했습니다.
+                            </p>
+                        </article>
+
+                    </div>
+
+                </article>
+
+                <!-- 4.2 ERD -->
+                <article class="architecture-block">
+
+                    <div class="subsection-heading">
+
+                        <div>
+                            <p class="subsection-label">
+                                DATABASE
+                            </p>
+
+                            <h3>
+                                4.2 ERD 및 도메인 관계
+                            </h3>
+                        </div>
+
+                        <span>
+                            클릭하여 확대
+                        </span>
+
+                    </div>
+
+                    <p class="architecture-description">
+                        회원, 펫시터, 게시글, 매칭, 예약, 결제,
+                        쿠폰, 채팅 등 주요 도메인의 책임을 분리했습니다.
+                    </p>
+
+                    <p class="architecture-description">
+                        예약이 생성된 이후 원본 데이터가 변경되더라도
+                        예약 당시의 정보를 유지할 수 있도록
+                        스냅샷 데이터를 별도로 관리했습니다.
+                    </p>
+
+                    <button
+                            type="button"
+                            class="project-image-button"
+                            data-image="../images/for-pets/erd.png"
+                            data-alt="For Pets 전체 ERD"
+                            aria-label="For Pets 전체 ERD 크게 보기"
+                    >
+                        <img
+                                src="../images/for-pets/erd.png"
+                                alt="For Pets 전체 ERD"
+                                class="project-detail-image"
+                        >
+
+                        <span class="project-image-overlay">
+                            이미지 크게 보기 ↗
+                        </span>
+                    </button>
+
+                    <div class="architecture-points">
+
+                        <article>
+                            <strong>도메인 분리</strong>
+
+                            <p>
+                                회원, 매칭, 예약, 결제, 채팅과 쿠폰을
+                                각 책임에 따라 분리했습니다.
+                            </p>
+                        </article>
+
+                        <article>
+                            <strong>스냅샷 설계</strong>
+
+                            <p>
+                                예약 당시의 반려동물과 서비스 정보를
+                                이후에도 유지할 수 있도록 설계했습니다.
+                            </p>
+                        </article>
+
+                        <article>
+                            <strong>상태 관리</strong>
+
+                            <p>
+                                예약과 결제 과정의 상태 변경을
+                                추적할 수 있도록 구성했습니다.
+                            </p>
+                        </article>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- 5. 주요 기능 -->
+            <section
+                    id="features"
+                    class="project-detail-section"
+            >
+
+                <h2 class="numbered-title">
+                    <span>5.</span>
+                    주요 기능
+                </h2>
+
+                <p class="section-lead">
+                    For Pets는 단순히 기능을 각각 제공하는 것이 아니라,
+                    보호자와 펫시터가 매칭된 이후
+                    <strong class="text-highlight">
+                        예약·결제·채팅까지 하나의 흐름으로 이어지는 서비스
+                    </strong>
+                    를 목표로 설계했습니다.
+                </p>
+
+                <div class="feature-story-list">
+
+                    <!-- 매칭과 예약 -->
+                    <article class="feature-story">
+
+                        <div class="feature-story-heading">
+
+                <span class="feature-story-number">
+                    01
+                </span>
+
+                            <div>
+                                <p class="feature-story-label">
+                                    MATCHING & RESERVATION
+                                </p>
+
+                                <h3>
+                                    돌봄 조건 등록부터 예약 확정까지
+                                </h3>
+                            </div>
+
+                        </div>
+
+                        <div class="feature-story-content">
+
+                            <p>
+                                보호자는 반려동물의 특성과 원하는 돌봄 조건을 등록하고,
+                                펫시터는 자신이 수행할 수 있는 요청에 매칭을 신청합니다.
+                                양측이 매칭을 확정하면 해당 정보를 기반으로
+                                예약과 결제 단계가 이어집니다.
+                            </p>
+
+                            <div class="feature-highlight">
+                                <strong>중요하게 고려한 부분</strong>
+
+                                <p>
+                                    매칭, 예약, 결제가 각각 분리된 기능처럼 동작하지 않도록
+                                    상태 변경 순서와 취소 가능 조건을 명확하게 구분했습니다.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- 쿠폰과 결제 -->
+                    <article class="feature-story">
+
+                        <div class="feature-story-heading">
+
+                <span class="feature-story-number">
+                    02
+                </span>
+
+                            <div>
+                                <p class="feature-story-label">
+                                    COUPON & PAYMENT
+                                </p>
+
+                                <h3>
+                                    수량 정합성이 필요한 쿠폰 발급과 결제
+                                </h3>
+                            </div>
+
+                        </div>
+
+                        <div class="feature-story-content">
+
+                            <p>
+                                사용자는 쿠폰을 발급받아 결제 과정에서 사용할 수 있으며,
+                                예약이나 결제가 취소될 경우 사용한 쿠폰을
+                                다시 복원할 수 있습니다.
+                            </p>
+
+                            <p>
+                                특히 한정 수량 쿠폰에 요청이 동시에 몰리는 상황에서는
+                                단순한 재고 차감만으로는 초과 발급을 막을 수 없기 때문에,
+                                여러 동시성 제어 방법을 직접 구현하고 비교했습니다.
+                            </p>
+
+                            <div class="feature-highlight accent">
+                                <strong>핵심 검증</strong>
+
+                                <p>
+                                    No Lock, 낙관적 락, 비관적 락,
+                                    Redisson 분산 락을 비교하고
+                                    <span class="inline-emphasis">
+                            정합성·처리량·응답 시간·실패율
+                        </span>
+                                    을 기준으로 최종 전략을 선택했습니다.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- 실시간 채팅 -->
+                    <article class="feature-story">
+
+                        <div class="feature-story-heading">
+
+                <span class="feature-story-number">
+                    03
+                </span>
+
+                            <div>
+                                <p class="feature-story-label">
+                                    REALTIME CHAT
+                                </p>
+
+                                <h3>
+                                    매칭된 사용자 간 실시간 소통
+                                </h3>
+                            </div>
+
+                        </div>
+
+                        <div class="feature-story-content">
+
+                            <p>
+                                매칭이 완료된 보호자와 펫시터는
+                                채팅방에서 돌봄 일정과 반려동물 정보를
+                                실시간으로 주고받을 수 있습니다.
+                            </p>
+
+                            <p>
+                                WebSocket과 STOMP를 기반으로 메시지를 전달하고,
+                                서버가 여러 대로 확장되는 환경에서도
+                                동일한 채팅 메시지를 공유할 수 있도록
+                                Redis Pub/Sub을 적용했습니다.
+                            </p>
+
+                            <div class="feature-highlight">
+                                <strong>설계 기준</strong>
+
+                                <p>
+                                    사용자가 어느 애플리케이션 서버에 연결되더라도
+                                    같은 채팅방의 메시지를 전달받을 수 있는 구조를
+                                    목표로 설계했습니다.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- 인증과 접근 제어 -->
+                    <article class="feature-story">
+
+                        <div class="feature-story-heading">
+
+                <span class="feature-story-number">
+                    04
+                </span>
+
+                            <div>
+                                <p class="feature-story-label">
+                                    AUTHENTICATION & AUTHORIZATION
+                                </p>
+
+                                <h3>
+                                    사용자 역할과 서비스 상태에 따른 접근 제어
+                                </h3>
+                            </div>
+
+                        </div>
+
+                        <div class="feature-story-content">
+
+                            <p>
+                                Spring Security와 JWT를 활용해 로그인과 토큰 인증을 구현하고,
+                                보호자와 펫시터의 역할에 따라 접근 가능한 기능을 구분했습니다.
+                            </p>
+
+                            <p>
+                                단순히 로그인 여부만 확인하는 것이 아니라,
+                                채팅방 참여 여부와 탈퇴 상태처럼
+                                실제 서비스 상태까지 확인한 뒤 요청을 허용하도록 구성했습니다.
+                            </p>
+
+                            <div class="feature-highlight">
+                                <strong>중요하게 고려한 부분</strong>
+
+                                <p>
+                                    인증된 사용자라도 모든 데이터에 접근할 수 없도록
+                                    <span class="inline-emphasis">
+                            리소스 소유권과 참여 관계
+                        </span>
+                                    를 함께 검증했습니다.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- 6. 트러블슈팅 -->
+            <section
+                    id="troubleshooting"
+                    class="project-detail-section"
+            >
+
+                <h2 class="numbered-title">
+                    <span>6.</span>
+                    기술적 의사결정 & 트러블슈팅
+                </h2>
+
+                <p class="section-summary">
+                    문제 상황, 검토한 방법, 선택 기준,
+                    구현 내용과 결과 순서로 정리했습니다.
+                </p>
+
+                <!-- 6.1 쿠폰 -->
+                <article class="troubleshooting-block">
+
+                    <p class="troubleshooting-index">
+                        6.1 CONCURRENCY CONTROL
+                    </p>
+
+                    <h3>
+                        쿠폰 발급 동시성 제어 전략 비교
+                    </h3>
+
+                    <div class="problem-section">
+
+                        <h4>문제 상황</h4>
+
+                        <p>
+                            한정 수량 쿠폰에 여러 사용자가 동시에 접근할 때,
+                            재고 차감과 발급 정보 저장이 각각 수행되면서
+                            실제 수량보다 많은 쿠폰이 발급되는 문제가 발생했습니다.
+                        </p>
+
+                    </div>
+
+                    <div class="problem-section">
+
+                        <h4>검토한 방법</h4>
+
+                        <ul>
+                            <li>No Lock</li>
+                            <li>낙관적 락</li>
+                            <li>비관적 락</li>
+                            <li>Redisson 분산 락</li>
+                        </ul>
+
+                    </div>
+
+                    <div class="problem-section">
+
+                        <h4>검증 방법</h4>
+
+                        <p>
+                            k6로 동시 요청을 발생시키고,
+                            각 전략의 발급 정합성, TPS, 평균 응답 시간,
+                            p95 응답 시간과 실패율을 비교했습니다.
+                        </p>
+
+                    </div>
+
+                    <div class="problem-section">
+
+                        <h4>기술적 선택</h4>
+
+                        <p>
+                            다중 서버 환경에서도 동일한 쿠폰 발급 요청을
+                            하나의 Redis 락으로 제어할 수 있고,
+                            DB 커넥션이 락 대기로 점유되는 문제를 줄일 수 있는
+                            Redisson 분산 락을 최종 전략으로 선택했습니다.
+                        </p>
+
+                    </div>
+
+                    <div class="problem-section result-section">
+
+                        <h4>결과</h4>
+
+                        <ul>
+                            <li>쿠폰 수량과 실제 발급 성공 건수 일치</li>
+                            <li>분산 락 적용 후 초과 발급 0건</li>
+                            <li>소진과 락 획득 실패 응답을 구분해 처리</li>
+                        </ul>
+
+                    </div>
+
+                </article>
+
+                <!-- 6.2 채팅 -->
+                <article class="troubleshooting-block">
+
+                    <p class="troubleshooting-index">
+                        6.2 REALTIME COMMUNICATION
+                    </p>
+
+                    <h3>
+                        다중 서버 환경의 실시간 채팅 구조
+                    </h3>
+
+                    <div class="problem-section">
+
+                        <h4>문제 상황</h4>
+
+                        <p>
+                            사용자의 WebSocket 연결이 서로 다른 서버로
+                            분산되면, 한 서버에서 발행한 메시지가
+                            다른 서버에 연결된 사용자에게 전달되지 않습니다.
+                        </p>
+
+                    </div>
+
+                    <div class="problem-section">
+
+                        <h4>기술적 선택</h4>
+
+                        <p>
+                            STOMP 기반 메시지 구조에 Redis Pub/Sub을 적용해
+                            각 애플리케이션 서버가 동일한 채팅 메시지를
+                            구독하고 전달하도록 설계했습니다.
+                        </p>
+
+                    </div>
+
+                    <div class="problem-section result-section">
+
+                        <h4>결과</h4>
+
+                        <p>
+                            사용자가 어느 애플리케이션 서버에 연결되더라도
+                            동일한 채팅방의 메시지를 실시간으로
+                            전달받을 수 있는 구조를 구성했습니다.
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <!-- 6.3 성능 -->
+                <article class="troubleshooting-block">
+
+                    <p class="troubleshooting-index">
+                        6.3 PERFORMANCE TEST
+                    </p>
+
+                    <h3>
+                        부하 증가에 따른 시스템 한계 분석
+                    </h3>
+
+                    <div class="problem-section">
+
+                        <h4>문제 상황</h4>
+
+                        <p>
+                            기능이 정상적으로 동작하더라도 요청량이 증가하면
+                            응답 시간이 급격히 증가하거나 DB 커넥션 대기,
+                            락 경합과 같은 병목이 발생할 수 있습니다.
+                        </p>
+
+                    </div>
+
+                    <div class="problem-section">
+
+                        <h4>검증 방법</h4>
+
+                        <p>
+                            k6로 부하를 단계적으로 증가시키고,
+                            Prometheus와 Grafana에서 TPS, 평균 응답 시간,
+                            p95, 실패율과 커넥션 사용량을 함께 확인했습니다.
+                        </p>
+
+                    </div>
+
+                    <div class="problem-section result-section">
+
+                        <h4>결과</h4>
+
+                        <p>
+                            단순한 평균 응답 시간만 확인하지 않고,
+                            처리량이 더 이상 증가하지 않는 지점과
+                            지연 시간이 급격히 증가하는 구간을 기준으로
+                            시스템 임계점을 분석했습니다.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- 7. 스크린샷 및 테스트 결과 -->
+            <section
+                    id="screenshots"
+                    class="project-detail-section"
+            >
+
+                <h2 class="numbered-title">
+                    <span>7.</span>
+                    스크린샷 및 테스트 결과
+                </h2>
+
+                <p class="section-summary">
+                    실제 서비스 화면과 부하 테스트 및
+                    모니터링 결과를 정리했습니다.
+                    이미지를 누르면 크게 확인할 수 있습니다.
+                </p>
+
+                <div class="screenshot-grid">
+
+                    <figure class="screenshot-card">
+
+                        <button
+                                type="button"
+                                class="project-image-button"
+                                data-image="../images/for-pets/grafana-dashboard.png"
+                                data-alt="For Pets Grafana 모니터링 대시보드"
+                                aria-label="Grafana 대시보드 크게 보기"
+                        >
+                            <img
+                                    src="../images/for-pets/grafana-dashboard.png"
+                                    alt="For Pets Grafana 모니터링 대시보드"
+                                    class="project-detail-image"
+                            >
+
+                            <span class="project-image-overlay">
+                                이미지 크게 보기 ↗
+                            </span>
+                        </button>
+
+                        <figcaption>
+                            <strong>Grafana Dashboard</strong>
+
+                            <p>
+                                애플리케이션 처리량, 응답 시간과
+                                커넥션 지표를 확인한 대시보드입니다.
+                            </p>
+                        </figcaption>
+
+                    </figure>
+
+                    <figure class="screenshot-card">
+
+                        <button
+                                type="button"
+                                class="project-image-button"
+                                data-image="../images/for-pets/k6-result.png"
+                                data-alt="For Pets k6 부하 테스트 결과"
+                                aria-label="k6 부하 테스트 결과 크게 보기"
+                        >
+                            <img
+                                    src="../images/for-pets/k6-result.png"
+                                    alt="For Pets k6 부하 테스트 결과"
+                                    class="project-detail-image"
+                            >
+
+                            <span class="project-image-overlay">
+                                이미지 크게 보기 ↗
+                            </span>
+                        </button>
+
+                        <figcaption>
+                            <strong>k6 Test Result</strong>
+
+                            <p>
+                                동시 요청 증가에 따른 처리량과
+                                응답 시간 변화를 측정한 결과입니다.
+                            </p>
+                        </figcaption>
+
+                    </figure>
+
+                    <figure class="screenshot-card">
+
+                        <button
+                                type="button"
+                                class="project-image-button"
+                                data-image="../images/for-pets/chat-screen.png"
+                                data-alt="For Pets 실시간 채팅 화면"
+                                aria-label="실시간 채팅 화면 크게 보기"
+                        >
+                            <img
+                                    src="../images/for-pets/chat-screen.png"
+                                    alt="For Pets 실시간 채팅 화면"
+                                    class="project-detail-image"
+                            >
+
+                            <span class="project-image-overlay">
+                                이미지 크게 보기 ↗
+                            </span>
+                        </button>
+
+                        <figcaption>
+                            <strong>Realtime Chat</strong>
+
+                            <p>
+                                보호자와 펫시터 간 실시간 채팅 기능의
+                                실제 서비스 화면입니다.
+                            </p>
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+                <!-- 마지막 버튼 -->
+                <div class="project-end-actions">
+
+                    <a
+                            href="../index.html#projects"
+                            class="project-end-button secondary"
+                    >
+                        <span>←</span>
+                        프로젝트 목록으로 돌아가기
+                    </a>
+
+                    <a
+                            href="https://github.com/Housekeeper-for-pets/for-pets-project"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-end-button primary"
+                    >
+                        GitHub Repository
+                        <span>↗</span>
+                    </a>
+
+                </div>
+
+            </section>
+
+        </article>
+
+    </div>
+
+</main>
+
+<!-- 이미지 확대 모달 -->
+<div
+        class="image-modal"
+        id="imageModal"
+        aria-hidden="true"
+        role="dialog"
+        aria-modal="true"
+        aria-label="프로젝트 이미지 확대 보기"
+>
+    <div
+            class="image-modal-backdrop"
+            data-modal-close
+    ></div>
+
+    <div class="image-modal-content">
+
+        <button
+                type="button"
+                class="image-modal-close"
+                id="imageModalClose"
+                aria-label="확대 이미지 닫기"
+        >
+            ×
+        </button>
+
+        <img
+                src=""
+                alt=""
+                id="imageModalTarget"
+                class="image-modal-target"
+        >
+
+        <p
+                class="image-modal-caption"
+                id="imageModalCaption"
+        ></p>
+
+    </div>
+</div>
+
+<script src="../js/project.js"></script>
+</body>
+</html>
