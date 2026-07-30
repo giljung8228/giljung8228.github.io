@@ -1,1 +1,370 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Olive Life | 최길중</title><link rel="stylesheet" href="../css/portfolio.css"></head><body class="detail-page"><header class="site-header"><div class="container nav-wrap"><a class="brand" href="../index.html">GILJUNG<span>/</span>BACKEND</a><nav class="site-nav detail-nav"><a href="../index.html#about">About Me</a><a href="../index.html#projects">Projects</a><a href="../index.html#resume">Resume</a><a href="../index.html#contact">Contact</a></nav></div></header><main><section class="detail-hero"><div class="container"><p class="section-kicker">PROJECT 04 / QUERY & DELIVERY</p><h1>Olive Life</h1><p>상품 검색 쿼리와 인덱스, AWS 인프라와 GitHub Actions 배포를 경험한 커머스 프로젝트입니다.</p><div class="detail-meta"><span>개발 기간: 확인 필요</span><span>팀 구성: 확인 필요</span><span>핵심 경험: 검색 성능 · 배포 자동화</span></div></div></section><div class="container detail-layout"><aside class="detail-index"><span>READING ORDER</span><a href="#intro">01 소개</a><a href="#team">02 기간·팀</a><a href="#role">03 역할</a><a href="#stack">04 스택</a><a href="#architecture">05 아키텍처</a><a href="#features">06 기능</a><a href="#decisions">07 의사결정</a><a href="#troubleshooting">08 트러블슈팅</a><a href="#verification">09 검증</a><a href="#retrospective">10 회고</a><a href="#links">11 링크</a></aside><article class="detail-content"><section id="intro"><p class="section-kicker">01 / 프로젝트 소개</p><h2>검색 쿼리와 전달 환경을 함께 살펴본 커머스 프로젝트</h2><p>저장소에 기록된 범위에서 상품 검색 쿼리와 인덱스를 개선하고 AWS 인프라 구성과 GitHub Actions 기반 배포 자동화를 경험한 프로젝트입니다.</p></section><section id="team"><p class="section-kicker">02 / 개발 기간 및 팀 구성</p><div class="facts"><div><span>기간</span><strong>현재 포트폴리오 저장소 자료에서 확인 필요</strong></div><div><span>구성</span><strong>현재 포트폴리오 저장소 자료에서 확인 필요</strong></div></div></section><section id="role"><p class="section-kicker">03 / 담당 역할</p><ul class="detail-list"><li>상품 검색 쿼리와 인덱스 개선 경험</li><li>AWS 인프라 구성 경험</li><li>GitHub Actions 기반 배포 자동화 경험</li></ul></section><section id="stack"><p class="section-kicker">04 / 기술 스택</p><div class="detail-tags"><span>Java</span><span>Spring Boot</span><span>MySQL</span><span>Index</span><span>AWS</span><span>GitHub Actions</span></div></section><section id="architecture"><p class="section-kicker">05 / 시스템 아키텍처</p><div class="architecture"><div>Client</div><b>→</b><div>Spring Boot<br><small>search API</small></div><b>→</b><div>MySQL<br><small>query · index</small></div><div class="architecture-branch">GitHub Actions → AWS<br><small>delivery pipeline</small></div></div><p class="caption">저장소에서 확인되는 기술 요소를 기준으로 만든 개념도이며, 배포 토폴로지의 세부 정보는 확인이 필요합니다.</p></section><section id="features"><p class="section-kicker">06 / 주요 기능</p><ul class="detail-list"><li>상품 검색 API</li><li>검색 쿼리와 인덱스 개선</li><li>AWS 기반 실행 환경 구성</li><li>GitHub Actions 배포 자동화</li></ul></section><section id="decisions"><p class="section-kicker">07 / 기술적 의사결정</p><div class="decision"><h3>상품 검색 쿼리와 인덱스</h3><p><b>[문제]</b> 상품 검색 요청의 데이터 접근 비용을 줄일 필요가 있었습니다.</p><p><b>[원인]</b> 검색 조건과 데이터베이스 접근 방식이 병목에 영향을 줄 수 있습니다.</p><p><b>[검토한 대안]</b> 쿼리 구조와 인덱스 적용 전후를 비교했습니다.</p><p><b>[기술적 의사결정]</b> 검색 조건에 맞는 인덱스 개선을 검토했습니다.</p><p><b>[주요 구현]</b> 상품 검색 쿼리와 인덱스를 조정했습니다.</p><p><b>[검증 방법]</b> 저장소에 기록된 검색 개선 내용을 기준으로 확인했습니다.</p><p><b>[결과]</b> 검색 성능 개선 경험을 프로젝트 기록에 남겼습니다.</p><p><b>[남은 한계]</b> 전후 응답시간과 데이터 규모는 원본 자료 확인이 필요합니다.</p></div></section><section id="troubleshooting"><p class="section-kicker">08 / 트러블슈팅</p><div class="decision"><h3>배포 환경 자동화</h3><p><b>[문제]</b> 애플리케이션을 반복적으로 실행·배포할 수 있는 흐름이 필요했습니다.</p><p><b>[원인]</b> 수동 배포는 실행 순서와 환경 차이를 만들 수 있습니다.</p><p><b>[검토한 대안]</b> 수동 실행과 GitHub Actions 자동화를 비교했습니다.</p><p><b>[기술적 의사결정]</b> GitHub Actions와 AWS 기반 배포 흐름을 경험했습니다.</p><p><b>[주요 구현]</b> 저장소 변경을 배포 단계와 연결했습니다.</p><p><b>[검증 방법]</b> 저장소와 배포 설정에서 확인되는 범위만 검토했습니다.</p><p><b>[결과]</b> 배포 자동화의 구성 요소를 이해했습니다.</p><p><b>[남은 한계]</b> 실제 운영 장애 대응과 롤백 정책은 자료 확인이 필요합니다.</p></div></section><section id="verification"><p class="section-kicker">09 / 검증 및 성과</p><p>검색 개선과 배포 자동화 경험은 확인되지만, 수치 성과와 상세 테스트 조건은 저장소에서 확인되지 않아 임의로 추가하지 않았습니다.</p></section><section id="retrospective"><p class="section-kicker">10 / 회고</p><p>쿼리 하나의 수정도 데이터 규모와 인덱스, 배포 환경에 따라 결과가 달라질 수 있음을 배운 기록으로 정리했습니다.</p></section><section id="links"><p class="section-kicker">11 / GitHub 또는 README</p><a class="external-link" href="https://github.com/olive-life-team/Olive-Life" target="_blank" rel="noopener">olive-life-team/Olive-Life ↗</a></section></article></div></main><footer class="site-footer"><div class="container"><a href="../index.html#projects">← 프로젝트 목록</a><a href="#home">BACK TO TOP ↑</a></div></footer></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description"
+          content="Olive-Life 프로젝트 상세 페이지 - 백엔드 개발자 최길중 포트폴리오">
+    <title>Olive-Life | 최길중 포트폴리오</title>
+
+    <link rel="stylesheet" href="../css/font-awesome.min.css">
+    <link rel="stylesheet" href="../css/project.css">
+
+    <!-- For Pets와 같은 공통 CSS를 사용하되 Olive-Life만 올리브색으로 변경 -->
+    <style>
+        body.olive-page {
+            --blue: #64876d;
+            --blue-soft: #eef3ea;
+        }
+
+        .olive-page .project-tags span {
+            background: #e8efe3;
+            color: #45604c;
+        }
+
+        .olive-page .project-button {
+            border-color: #284d3b;
+            background: #284d3b;
+        }
+
+        .olive-page .project-button.secondary {
+            background: #ffffff;
+            color: #284d3b;
+        }
+    </style>
+</head>
+
+<body class="olive-page">
+<header class="project-header">
+    <div class="project-header-inner">
+        <a class="project-brand" href="../index.html#home">
+            <span class="brand-mark">GJ</span>
+            <span>CHOI GILJUNG</span>
+        </a>
+
+        <nav class="project-header-nav" aria-label="프로젝트 페이지 메뉴">
+            <a href="../index.html#projects">Projects</a>
+            <a href="https://github.com/olive-life-team/Olive-Life"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="project-intro" id="overview">
+        <div class="project-intro-inner">
+            <h1>Olive-Life</h1>
+
+            <p class="project-intro-description">
+                상품 검색부터 장바구니·주문·결제·쿠폰·포인트·실시간 CS 채팅까지<br>
+                제공하는 뷰티 커머스 백엔드 플랫폼
+            </p>
+
+            <p class="project-intro-meta">
+                2026.04.08 ~ 2026.04.28&nbsp;&nbsp;·&nbsp;&nbsp;백엔드 4명&nbsp;&nbsp;·&nbsp;&nbsp;팀장
+            </p>
+
+            <div class="project-tags" aria-label="핵심 기술">
+                <span>Java 17</span>
+                <span>Spring Boot</span>
+                <span>MySQL</span>
+                <span>Redis</span>
+                <span>AWS</span>
+                <span>GitHub Actions</span>
+            </div>
+
+            <div class="project-intro-actions">
+                <a class="project-button"
+                   href="https://github.com/olive-life-team/Olive-Life"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fa fa-github" aria-hidden="true"></i>
+                    GitHub 저장소
+                </a>
+
+                <a class="project-button secondary" href="../index.html#projects">
+                    <i class="fa fa-arrow-left" aria-hidden="true"></i>
+                    프로젝트 목록
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="project-document">
+        <div class="project-layout">
+            <aside class="project-sidebar">
+                <nav class="project-toc" aria-label="프로젝트 목차">
+                    <p class="toc-title">목차</p>
+
+                    <a href="#overview-section">1. 프로젝트 소개</a>
+                    <a href="#role">2. 담당 역할</a>
+                    <a href="#stack">3. 기술 스택</a>
+                    <a href="#architecture">4. 아키텍처와 주요 기능</a>
+                    <a href="#decisions">5. 기술적 의사결정</a>
+                    <a href="#retrospective">6. 결과 및 회고</a>
+                </nav>
+            </aside>
+
+            <article class="project-content">
+                <div class="project-cover">
+                    <img src="../img/olive-life/cover.png"
+                         alt="Olive-Life 프로젝트 대표 이미지">
+                </div>
+
+                <section class="content-section" id="overview-section">
+                    <h2><span>1.</span> 프로젝트 소개</h2>
+
+                    <p class="section-lead">
+                        실제 커머스 운영 환경에서 발생할 수 있는 검색 성능,
+                        데이터 정합성, 실시간 문의, 배포 자동화 문제를 검증했습니다.
+                    </p>
+
+                    <p>
+                        Olive-Life는 상품 검색, 장바구니, 주문·결제, 쿠폰·포인트,
+                        실시간 CS 채팅과 관리자 기능을 구현한 뷰티 커머스 백엔드 프로젝트입니다.
+                        단순 CRUD 구현을 넘어 캐시 전략, 동시성 제어, 복합 인덱스,
+                        Redis Pub/Sub과 AWS 기반 CI/CD를 적용했습니다.
+                    </p>
+
+                    <h3 class="sub-title">서비스 데이터 구조</h3>
+
+                    <div class="architecture-image erd-image">
+                        <img src="../img/olive-life/ERD.png"
+                             alt="Olive-Life ERD">
+                    </div>
+
+                    <p class="image-description">
+                        회원을 중심으로 주문·결제·환불·쿠폰·포인트·장바구니·찜·채팅 도메인의
+                        관계를 분리해 설계했습니다.
+                    </p>
+                </section>
+
+                <section class="content-section" id="role">
+                    <h2><span>2.</span> 담당 역할</h2>
+
+                    <ul class="simple-list">
+                        <li>
+                            <strong>팀장·프로젝트 기반</strong>
+                            <span>
+                                역할 분배와 일정 조율을 담당하고,
+                                Git 초기 설정과 Docker 기반 로컬 개발 환경을 구성했습니다.
+                            </span>
+                        </li>
+                        <li>
+                            <strong>검색 인덱스 최적화</strong>
+                            <span>
+                                상품 검색 쿼리의 실행 계획을 분석하고,
+                                실제 조회 조건에 맞는 복합 인덱스를 설계해 성능을 검증했습니다.
+                            </span>
+                        </li>
+                        <li>
+                            <strong>AWS·CI/CD</strong>
+                            <span>
+                                GitHub Actions, ECR, EC2, RDS, ElastiCache와 SSM을 연결하고,
+                                GitHub Secrets와 Parameter Store의 책임을 분리했습니다.
+                            </span>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="content-section" id="stack">
+                    <h2><span>3.</span> 기술 스택</h2>
+
+                    <div class="stack-groups">
+                        <div>
+                            <strong>Backend</strong>
+                            <p>Java 17 · Spring Boot · Spring Data JPA · Spring Security · JWT</p>
+                        </div>
+                        <div>
+                            <strong>Database &amp; Cache</strong>
+                            <p>MySQL · Redis · Caffeine · Redis Pub/Sub</p>
+                        </div>
+                        <div>
+                            <strong>Realtime</strong>
+                            <p>WebSocket · STOMP · ChannelInterceptor</p>
+                        </div>
+                        <div>
+                            <strong>Test &amp; Monitoring</strong>
+                            <p>JUnit 5 · k6 · Grafana · InfluxDB · Postman</p>
+                        </div>
+                        <div>
+                            <strong>Infrastructure</strong>
+                            <p>Docker · Docker Compose · AWS EC2 · RDS · ElastiCache · ECR · SSM</p>
+                        </div>
+                        <div>
+                            <strong>CI/CD</strong>
+                            <p>GitHub Actions · GitHub Secrets · AWS Parameter Store</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="content-section" id="architecture">
+                    <h2><span>4.</span> 아키텍처와 주요 기능</h2>
+
+                    <h3 class="sub-title">4.1 서비스 아키텍처</h3>
+
+                    <div class="architecture-image">
+                        <img src="../img/olive-life/service-architecture.png"
+                             alt="Olive-Life 서비스 아키텍처">
+                    </div>
+
+                    <p class="image-description">
+                        상품 검색은 DB 직접 조회, Caffeine 로컬 캐시, Redis 원격 캐시 전략을
+                        분리해 비교했습니다. 채팅은 WebSocket·STOMP와 Redis Pub/Sub으로 구성했습니다.
+                    </p>
+
+                    <h3 class="sub-title">4.2 인프라 아키텍처</h3>
+
+                    <div class="architecture-image">
+                        <img src="../img/olive-life/infrastructure-architecture.png"
+                             alt="Olive-Life AWS 인프라 아키텍처">
+                    </div>
+
+                    <p class="image-description">
+                        GitHub Actions에서 테스트와 Docker 이미지 빌드를 수행하고 ECR에 저장한 뒤,
+                        SSM을 통해 EC2에 배포했습니다. 운영 DB와 Redis는 RDS와 ElastiCache로 분리했습니다.
+                    </p>
+
+                    <h3 class="sub-title">4.3 주요 기능</h3>
+
+                    <ul class="simple-list compact">
+                        <li><strong>상품 검색</strong> DB 직접 조회, 로컬 캐시, Redis 캐시와 인기 검색어를 제공합니다.</li>
+                        <li><strong>주문·결제</strong> 장바구니, 즉시결제, 쿠폰과 포인트 적용 흐름을 구현했습니다.</li>
+                        <li><strong>동시성 제어</strong> 선착순 쿠폰과 결제 상황에서 재고 및 데이터 정합성을 검증했습니다.</li>
+                        <li><strong>실시간 CS</strong> JWT 인증을 포함한 WebSocket·STOMP 기반 문의 채팅을 제공합니다.</li>
+                    </ul>
+                </section>
+
+                <section class="content-section" id="decisions">
+                    <h2><span>5.</span> 기술적 의사결정</h2>
+
+                    <article class="troubleshooting">
+                        <h3>검색 조건과 정렬 순서에 맞춘 복합 인덱스 설계</h3>
+
+                        <h4 class="decision-label">[문제]</h4>
+                        <p>
+                            category_id 단일 인덱스만 적용된 상품 검색 쿼리에서
+                            name 정렬로 인해 Using filesort가 발생했고,
+                            실행 계획상 예상 조회 행이 3,571건이었습니다.
+                        </p>
+
+                        <h4 class="decision-label">[기술적 의사결정]</h4>
+                        <p>
+                            category_id와 status로 범위를 좁힌 뒤
+                            name 접두어 검색과 정렬을 함께 처리하도록
+                            (category_id, status, name) 복합 인덱스를 설계했습니다.
+                            5만 건의 더미 데이터와 EXPLAIN, 반복 실행 시간으로 결과를 비교했습니다.
+                        </p>
+
+                        <h4 class="decision-label">[결과]</h4>
+                        <ul>
+                            <li>조회 방식: ref → range</li>
+                            <li>예상 조회 행: 3,571건 → 350건</li>
+                            <li>Using filesort 제거, Using index 적용</li>
+                            <li>평균 실행 시간: 4.6ms → 1.7ms, 약 63.04% 개선</li>
+                        </ul>
+                    </article>
+
+                    <article class="troubleshooting">
+                        <h3>CI와 운영 설정의 책임 분리</h3>
+
+                        <h4 class="decision-label">[문제]</h4>
+                        <p>
+                            테스트 환경에서 Redis Listener가 초기화되며
+                            RedisConnectionFailureException이 발생했고,
+                            비즈니스 로직과 무관하게 contextLoads 단계에서 CI가 실패했습니다.
+                            또한 배포 자격 증명과 운영 런타임 설정이 섞일 위험이 있었습니다.
+                        </p>
+
+                        <h4 class="decision-label">[기술적 의사결정]</h4>
+                        <p>
+                            PR 단계는 빠른 테스트 검증, main 단계는 이미지 빌드와 배포로 목적을 나눴습니다.
+                            GitHub Secrets에는 AWS 접근과 배포에 필요한 값만 저장하고,
+                            DB·JWT·Redis 운영 설정은 AWS Parameter Store에서 관리했습니다.
+                            배포는 ECR과 SSM을 연결하고 마지막에 Actuator 헬스체크를 실행했습니다.
+                        </p>
+
+                        <h4 class="decision-label">[결과]</h4>
+                        <ul>
+                            <li>테스트 환경과 운영 환경의 책임을 명확히 분리</li>
+                            <li>배포 자격 증명과 애플리케이션 런타임 설정을 별도 관리</li>
+                            <li>GitHub Actions → ECR → SSM → EC2 배포 흐름 구성</li>
+                            <li>배포 후 /actuator/health 기반 정상 동작 확인</li>
+                        </ul>
+                    </article>
+                </section>
+
+                <section class="content-section" id="retrospective">
+                    <h2><span>6.</span> 결과 및 회고</h2>
+
+                    <p class="section-lead">
+                        성능 개선과 배포 자동화는 기술을 추가하는 작업보다,
+                        실제 조건과 책임을 정확히 나누는 설계 과정이 중요했습니다.
+                    </p>
+
+                    <p>
+                        복합 인덱스는 단순히 컬럼을 많이 포함한다고 효과가 생기는 것이 아니라,
+                        실제 필터링과 정렬 순서에 맞춰 설계해야 한다는 것을 확인했습니다.
+                        또한 CI/CD는 YAML을 작성하는 작업에 그치지 않고
+                        테스트, 배포 자격 증명, 운영 설정의 책임을 나누는 과정이라는 기준을 세웠습니다.
+                    </p>
+
+                    <div class="bottom-actions">
+                        <a class="project-button"
+                           href="https://github.com/olive-life-team/Olive-Life"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            GitHub에서 코드 보기
+                        </a>
+
+                        <a class="project-button secondary" href="../index.html#projects">
+                            다른 프로젝트 보기
+                        </a>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer class="project-footer">
+    <div>
+        <p>© <span id="currentYear"></span> Choi Giljung.</p>
+        <a href="#overview">맨 위로</a>
+    </div>
+</footer>
+
+<script>
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+    const tocLinks = document.querySelectorAll(".project-toc a");
+    const sections = [...tocLinks]
+        .map(link => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            tocLinks.forEach(link => link.classList.remove("active"));
+
+            const activeLink = document.querySelector(
+                `.project-toc a[href="#${entry.target.id}"]`
+            );
+
+            if (activeLink) {
+                activeLink.classList.add("active");
+            }
+        });
+    }, {
+        rootMargin: "-25% 0px -65% 0px"
+    });
+
+    sections.forEach(section => observer.observe(section));
+</script>
+</body>
+</html>
