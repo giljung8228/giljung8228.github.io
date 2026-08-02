@@ -454,15 +454,20 @@ img {
 
 .about-section {
     background: var(--white);
+    padding-top: 70px;
+    padding-bottom: 100px;
 }
 
 .about-simple {
-    display: grid;
-    grid-template-columns: 0.38fr 1fr;
-    gap: 72px;
-    align-items: start;
-    max-width: 1040px;
+    display: block;
+    max-width: 1000px;
     margin: 0 auto;
+}
+
+/* About Me 제목 */
+.about-title {
+    max-width: 760px;
+    margin: 0 auto 44px;
 }
 
 .about-title h2 {
@@ -472,10 +477,14 @@ img {
     font-weight: 850;
     line-height: 1;
     letter-spacing: -0.06em;
+    white-space: nowrap;
 }
 
+/* 본문 */
 .about-content {
-    padding-top: 4px;
+    max-width: 760px;
+    margin: 0 auto;
+    padding-top: 0;
 }
 
 .about-content h3 {
@@ -2004,8 +2013,8 @@ img {
 
 .gallery-order {
     position: absolute;
-    top: 20px;
-    left: 24px;
+    right: 24px;
+    bottom: 20px;
     z-index: 2;
     color: rgba(255, 255, 255, 0.86);
     font-size: 42px;
