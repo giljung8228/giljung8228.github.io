@@ -26,34 +26,63 @@
     >
 
     <style>
+
         /* =========================================================
            LOGITALK THEME
         ========================================================= */
 
         body.logitalk-page {
-            --blue: #615fe7;
-            --blue-soft: #f0f1ff;
+            --blue: #12bfae;
+            --blue-soft: #ecfbf8;
+
+            --logitalk-teal: #12bfae;
+            --logitalk-dark: #087f78;
+            --logitalk-mint: #45d8c4;
+            --logitalk-soft: #ecfbf8;
+            --logitalk-coral: #ff765f;
         }
 
+        /* 상단 프로젝트 소개 */
+        .logitalk-page .project-intro {
+            background:
+                    radial-gradient(
+                            circle at 75% 20%,
+                            rgba(69, 216, 196, 0.18),
+                            transparent 28%
+                    ),
+                    linear-gradient(
+                            180deg,
+                            #ffffff 0%,
+                            #f2fcfa 100%
+                    );
+        }
+
+        /* 기술 태그 */
         .logitalk-page .project-tags span {
-            background: #eceeff;
-            color: #4f52aa;
+            background: #e6f9f6;
+            color: #087f78;
         }
 
+        /* 버튼 */
         .logitalk-page .project-button {
-            border-color: #292d73;
-            background: #292d73;
+            border-color: #087f78;
+            background: #087f78;
         }
 
         .logitalk-page .project-button.secondary {
+            border-color: #087f78;
             background: #ffffff;
-            color: #292d73;
+            color: #087f78;
         }
 
-        .logitalk-page .architecture-image img {
-            width: 100%;
-            max-height: none;
-            object-fit: contain;
+        .logitalk-page .project-button:hover {
+            border-color: #12bfae;
+            background: #12bfae;
+        }
+
+        .logitalk-page .project-button.secondary:hover {
+            background: #ecfbf8;
+            color: #087f78;
         }
 
         /* =========================================================

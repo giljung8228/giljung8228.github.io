@@ -336,9 +336,6 @@ img {
     color: var(--navy);
 }
 
-.simple-list.compact li {
-    margin-bottom: 9px;
-}
 
 .stack-groups {
     border-top: 1px solid var(--line);
@@ -469,11 +466,6 @@ img {
     }
 }
 
-@media (max-width: 650px) {
-    .project-header-inner,
-    .project-footer > div {
-        width: calc(100% - 28px);
-    }
 
     .project-brand > span:last-child {
         display: none;
@@ -536,7 +528,6 @@ img {
     .troubleshooting {
         padding: 24px 20px;
     }
-}
 
 
 /* =========================================================
@@ -855,6 +846,77 @@ img {
 
 @media (max-width: 650px) {
     .troubleshooting .decision-label {
+        font-size: 18px;
+    }
+}
+
+/* =========================================================
+   주요 기능 최종 스타일
+========================================================= */
+
+#architecture .simple-list.compact {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+}
+
+#architecture .simple-list.compact li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+
+    margin: 0;
+    padding: 24px 0 24px 24px;
+
+    /* 각 항목 아래 구분선 */
+    border-bottom: 1px solid var(--line);
+
+    color: #465266;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+/* 왼쪽 파란색 원 */
+#architecture .simple-list.compact li::before {
+    position: absolute;
+    top: 34px;
+    left: 2px;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background-color: var(--blue);
+
+    content: "";
+}
+
+#architecture .simple-list.compact strong {
+    display: block;
+    min-width: 0;
+    margin: 0;
+
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1.65;
+}
+
+@media (max-width: 760px) {
+    #architecture .simple-list.compact li {
+        grid-template-columns: 1fr;
+        gap: 7px;
+        padding-left: 22px;
+    }
+
+    #architecture .simple-list.compact li::before {
+        top: 34px;
+    }
+
+    #architecture .simple-list.compact strong {
         font-size: 18px;
     }
 }
