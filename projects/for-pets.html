@@ -109,17 +109,6 @@
                         다시 발생할 수 있는 문제를 재현하고 검증했습니다.
                     </p>
 
-                    <h3 class="sub-title">서비스 데이터 구조</h3>
-
-                    <div class="architecture-image erd-image">
-                        <img src="../img/for-pets/ERD.png"
-                             alt="For Pets ERD">
-                    </div>
-
-                    <p class="image-description">
-                        회원, 반려동물, 펫시터, 예약, 결제, 쿠폰, 채팅 도메인의 관계를
-                        ERD로 정리했습니다.
-                    </p>
                 </section>
 
                 <section class="content-section" id="role">
@@ -321,32 +310,133 @@
 </footer>
 
 <script>
-    document.getElementById("currentYear").textContent = new Date().getFullYear();
+    (() => {
+        /* 현재 연도 */
+        const currentYear = document.getElementById("currentYear");
 
-    const tocLinks = document.querySelectorAll(".project-toc a");
-    const sections = [...tocLinks]
-        .map(link => document.querySelector(link.getAttribute("href")))
-        .filter(Boolean);
+        if (currentYear) {
+            currentYear.textContent = new Date().getFullYear();
+        }
 
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
+        /* 목차 링크와 연결 섹션 */
+        const tocLinks = [
+            ...document.querySelectorAll(".project-toc a")
+        ];
 
-            tocLinks.forEach(link => link.classList.remove("active"));
+        const sections = tocLinks
+            .map(link => {
+                const href = link.getAttribute("href");
+                return document.querySelector(href);
+            })
+            .filter(Boolean);
 
-            const activeLink = document.querySelector(
-                `.project-toc a[href="#${entry.target.id}"]`
-            );
+        if (tocLinks.length === 0 || sections.length === 0) {
+            return;
+        }
 
-            if (activeLink) {
-                activeLink.classList.add("active");
+        function setActive(sectionId) {
+            tocLinks.forEach(link => {
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === `#${sectionId}`
+                );
+            });
+        }
+
+        function updateActiveSection() {
+            /*
+             * 화면 상단 180px 지점을 현재 읽고 있는 기준선으로 사용
+             */
+            const activationLine = 180;
+
+            let activeSection = sections[0];
+
+            /*
+             * 기준선을 통과한 가장 마지막 섹션을 현재 섹션으로 선택
+             */
+            for (const section of sections) {
+                const top = section.getBoundingClientRect().top;
+
+                if (top <= activationLine) {
+                    activeSection = section;
+                } else {
+                    break;
+                }
             }
-        });
-    }, {
-        rootMargin: "-25% 0px -65% 0px"
-    });
 
-    sections.forEach(section => observer.observe(section));
+            /*
+             * 마지막 섹션은 내용이 짧으면 기준선까지 올라오지 못할 수 있음.
+             * 페이지 하단에 도달하면 마지막 섹션을 확실하게 활성화.
+             */
+            const reachedBottom =
+                window.innerHeight + window.scrollY >=
+                document.documentElement.scrollHeight - 8;
+
+            if (reachedBottom) {
+                activeSection = sections[sections.length - 1];
+            }
+
+            setActive(activeSection.id);
+        }
+
+        /* 스크롤 이벤트 최적화 */
+        let ticking = false;
+
+        function handleScroll() {
+            if (ticking) {
+                return;
+            }
+
+            ticking = true;
+
+            window.requestAnimationFrame(() => {
+                updateActiveSection();
+                ticking = false;
+            });
+        }
+
+        /*
+         * 목차 클릭:
+         * 브라우저 기본 anchor 이동을 그대로 사용하고
+         * 클릭한 항목은 즉시 활성화.
+         * 실제 이동이 끝난 뒤 위치를 다시 계산.
+         */
+        tocLinks.forEach(link => {
+            link.addEventListener("click", () => {
+                const targetId =
+                    link.getAttribute("href").replace("#", "");
+
+                setActive(targetId);
+
+                setTimeout(() => {
+                    updateActiveSection();
+                }, 0);
+            });
+        });
+
+        /* 주소의 #값이 바뀌었을 때도 다시 계산 */
+        window.addEventListener("hashchange", () => {
+            window.requestAnimationFrame(updateActiveSection);
+        });
+
+        window.addEventListener(
+            "scroll",
+            handleScroll,
+            { passive: true }
+        );
+
+        window.addEventListener(
+            "resize",
+            updateActiveSection
+        );
+
+        window.addEventListener("load", () => {
+            window.requestAnimationFrame(updateActiveSection);
+        });
+
+        /* 최초 1회 실행 */
+        updateActiveSection();
+    })();
 </script>
 </body>
 </html>

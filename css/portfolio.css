@@ -2011,6 +2011,37 @@ img {
     background-image: url("../img/logitalk/cover.png");
 }
 
+/* 02, 03, 04 이미지 영역 크기 통일 */
+.gallery-image-olive,
+.gallery-image-payment,
+.gallery-image-logitalk {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* LogiTalk 이미지만 내부 콘텐츠가 커 보여 조금 축소 */
+.gallery-image-logitalk {
+    background-size: 88%;
+}
+
+/*
+ * 02 Olive-Life / 03 Payment System / 04 LogiTalk
+ * 세 cover 이미지는 동일한 16:9 비율로 표시합니다.
+ * 01 For Pets는 기존 크기를 그대로 유지합니다.
+ */
+.gallery-image.gallery-image-olive,
+.gallery-image.gallery-image-payment,
+.gallery-image.gallery-image-logitalk {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
 .gallery-order {
     position: absolute;
     right: 24px;
