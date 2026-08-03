@@ -185,20 +185,6 @@
                         함께 일관되게 변경되도록 설계했습니다.
                     </p>
 
-                    <h3 class="sub-title">서비스 데이터 구조</h3>
-
-                    <div class="architecture-image document-image">
-                        <img
-                                src="../img/payment-system/ERD.png"
-                                alt="Payment System ERD"
-                        >
-                    </div>
-
-                    <p class="image-description">
-                        회원, 주문, 상품, 결제, 환불, 포인트, 멤버십과
-                        웹훅 이벤트 데이터를 각각 분리해
-                        결제 처리 과정과 이력이 독립적으로 남도록 구성했습니다.
-                    </p>
                 </section>
 
                 <!-- =====================================================
@@ -379,14 +365,7 @@
                         4.3 API 명세
                     </h3>
 
-                    <div class="architecture-image document-image">
-                        <img
-                                src="../img/payment-system/api-spec.png"
-                                alt="Payment System API 명세"
-                        >
-                    </div>
-
-                    <p class="image-description">
+                    <p>
                         인증, 상품, 주문, 결제, 포인트, 멤버십,
                         환불과 웹훅을 포함한 17개 API를 구현했습니다.
                     </p>
@@ -554,14 +533,7 @@
                         환불과 웹훅까지 전체 흐름을 테스트했습니다.
                     </p>
 
-                    <div class="architecture-image document-image">
-                        <img
-                                src="../img/payment-system/testcase.png"
-                                alt="Payment System 테스트 케이스"
-                        >
-                    </div>
-
-                    <p class="image-description">
+                    <p>
                         동시 주문 생성에서 중복 주문이 발생하는 상황과
                         다른 사용자의 결제 요청이 기존 주문 상태에 영향을 주는 문제를 재현하고,
                         수정 후 재테스트를 진행했습니다.
@@ -611,49 +583,157 @@
 </footer>
 
 <script>
-    document.getElementById("currentYear").textContent =
-        new Date().getFullYear();
+    (() => {
+        /* 현재 연도 */
+        const currentYear = document.getElementById("currentYear");
 
-    const tocLinks =
-        document.querySelectorAll(".project-toc a");
-
-    const sections = [...tocLinks]
-        .map(link =>
-            document.querySelector(
-                link.getAttribute("href")
-            )
-        )
-        .filter(Boolean);
-
-    const observer = new IntersectionObserver(
-        entries => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) {
-                    return;
-                }
-
-                tocLinks.forEach(link =>
-                    link.classList.remove("active")
-                );
-
-                const activeLink =
-                    document.querySelector(
-                        `.project-toc a[href="#${entry.target.id}"]`
-                    );
-
-                if (activeLink) {
-                    activeLink.classList.add("active");
-                }
-            });
-        },
-        {
-            rootMargin: "-25% 0px -65% 0px"
+        if (currentYear) {
+            currentYear.textContent = new Date().getFullYear();
         }
-    );
 
-    sections.forEach(section =>
-        observer.observe(section)
-    );
+        /* 목차 링크 */
+        const tocLinks = [
+            ...document.querySelectorAll(".project-toc a")
+        ];
+
+        /* 목차와 연결된 섹션 */
+        const sections = tocLinks
+            .map(link => {
+                const href = link.getAttribute("href");
+                return document.querySelector(href);
+            })
+            .filter(Boolean);
+
+        if (tocLinks.length === 0 || sections.length === 0) {
+            return;
+        }
+
+        function setActive(sectionId) {
+            tocLinks.forEach(link => {
+                const href = link.getAttribute("href");
+
+                link.classList.toggle(
+                    "active",
+                    href === `#${sectionId}`
+                );
+            });
+        }
+
+        function updateActiveSection() {
+            /*
+             * 일반 섹션 판단 기준
+             *
+             * 헤더 아래 약 180px 지점을
+             * 현재 읽고 있는 위치로 판단
+             */
+            const activationLine = 180;
+
+            let activeSection = sections[0];
+
+            /*
+             * 화면 상단 180px 지점을 통과한
+             * 가장 마지막 섹션을 선택
+             */
+            for (const section of sections) {
+                const top =
+                    section.getBoundingClientRect().top;
+
+                if (top <= activationLine) {
+                    activeSection = section;
+                } else {
+                    break;
+                }
+            }
+
+            /*
+             * 마지막 섹션은 페이지 끝 때문에
+             * 180px까지 올라오지 못할 수 있음.
+             *
+             * 마지막 섹션 제목이 화면의 55% 지점까지
+             * 올라오면 마지막 항목 활성화
+             */
+            const lastSection =
+                sections[sections.length - 1];
+
+            const lastSectionTop =
+                lastSection.getBoundingClientRect().top;
+
+            const lastSectionTrigger =
+                window.innerHeight * 0.55;
+
+            if (lastSectionTop <= lastSectionTrigger) {
+                activeSection = lastSection;
+            }
+
+            setActive(activeSection.id);
+        }
+
+        /*
+         * 스크롤 이벤트가 너무 많이 실행되지 않도록
+         * requestAnimationFrame 사용
+         */
+        let ticking = false;
+
+        function handleScroll() {
+            if (ticking) {
+                return;
+            }
+
+            ticking = true;
+
+            requestAnimationFrame(() => {
+                updateActiveSection();
+                ticking = false;
+            });
+        }
+
+        /*
+         * 목차 클릭 후 브라우저 기본 anchor 이동이 끝나면
+         * 현재 위치를 다시 계산
+         *
+         * preventDefault 사용하지 않음
+         * scrollTo 사용하지 않음
+         */
+        tocLinks.forEach(link => {
+            link.addEventListener("click", () => {
+                setTimeout(() => {
+                    updateActiveSection();
+                }, 0);
+            });
+        });
+
+        /*
+         * URL의 #값으로 이동했을 때도 재계산
+         */
+        window.addEventListener("hashchange", () => {
+            requestAnimationFrame(
+                updateActiveSection
+            );
+        });
+
+        window.addEventListener(
+            "scroll",
+            handleScroll,
+            { passive: true }
+        );
+
+        window.addEventListener(
+            "resize",
+            updateActiveSection
+        );
+
+        window.addEventListener("load", () => {
+            requestAnimationFrame(
+                updateActiveSection
+            );
+        });
+
+        /*
+         * JS가 이미 로드된 상태에서도
+         * 최초 한 번 실행
+         */
+        updateActiveSection();
+    })();
 </script>
 
 </body>
