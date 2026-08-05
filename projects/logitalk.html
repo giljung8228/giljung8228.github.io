@@ -129,7 +129,7 @@
         }
 
         .logitalk-flow-arrow {
-            color: #615fe7;
+            color: #12bfae;
             font-size: 24px;
             text-align: center;
         }
@@ -147,13 +147,16 @@
                 transform: rotate(90deg);
             }
         }
+
     </style>
 </head>
+
 
 <body class="logitalk-page">
 
 <header class="project-header">
     <div class="project-header-inner">
+
         <a
                 class="project-brand"
                 href="../index.html#home"
@@ -166,6 +169,7 @@
                 class="project-header-nav"
                 aria-label="프로젝트 페이지 메뉴"
         >
+
             <a href="../index.html#projects">
                 Projects
             </a>
@@ -177,33 +181,38 @@
             >
                 GitHub
             </a>
+
         </nav>
+
     </div>
 </header>
+
 
 <main>
 
     <!-- =====================================================
-         상단 프로젝트 소개
+         프로젝트 상단 소개
     ====================================================== -->
     <section
             class="project-intro"
             id="overview"
     >
+
         <div class="project-intro-inner">
+
             <h1>LogiTalk</h1>
 
             <p class="project-intro-description">
-                GPT 기반 토론 자동 채점과<br>
+                GPT와 토론하고 종료 후 자동 채점·총평과<br>
                 문장별 개선 피드백을 제공하는 웹 학습 서비스
             </p>
 
             <p class="project-intro-meta">
                 2025.09 ~ 2025.11
                 &nbsp;&nbsp;·&nbsp;&nbsp;
-                캡스톤 프로젝트
+                팀 3명
                 &nbsp;&nbsp;·&nbsp;&nbsp;
-                백엔드·프론트엔드 구현
+                팀장
             </p>
 
             <div
@@ -213,12 +222,13 @@
                 <span>Java 17</span>
                 <span>Spring Boot</span>
                 <span>OpenAI API</span>
+                <span>WebClient</span>
                 <span>MySQL</span>
                 <span>Thymeleaf</span>
-                <span>Spring Security</span>
             </div>
 
             <div class="project-intro-actions">
+
                 <a
                         class="project-button"
                         href="https://github.com/giljung8228/Logitalk"
@@ -244,9 +254,12 @@
 
                     프로젝트 목록
                 </a>
+
             </div>
+
         </div>
     </section>
+
 
     <!-- =====================================================
          프로젝트 본문
@@ -256,10 +269,12 @@
 
             <!-- 왼쪽 목차 -->
             <aside class="project-sidebar">
+
                 <nav
                         class="project-toc"
                         aria-label="LogiTalk 프로젝트 목차"
                 >
+
                     <p class="toc-title">
                         목차
                     </p>
@@ -269,7 +284,7 @@
                     </a>
 
                     <a href="#role">
-                        2. 구현 범위
+                        2. 담당 역할
                     </a>
 
                     <a href="#stack">
@@ -287,19 +302,25 @@
                     <a href="#retrospective">
                         6. 결과 및 회고
                     </a>
+
                 </nav>
+
             </aside>
+
 
             <!-- 오른쪽 본문 -->
             <article class="project-content">
 
                 <!-- 대표 이미지 -->
                 <div class="project-cover">
+
                     <img
                             src="../img/logitalk/cover.png"
                             alt="LogiTalk 프로젝트 대표 이미지"
                     >
+
                 </div>
+
 
                 <!-- =====================================================
                      1. 프로젝트 소개
@@ -308,84 +329,110 @@
                         class="content-section"
                         id="overview-section"
                 >
+
                     <h2>
                         <span>1.</span>
                         프로젝트 소개
                     </h2>
 
                     <p class="section-lead">
-                        사용자가 작성한 토론 내용을 GPT가 분석하고,
-                        점수와 전체 평가, 문장별 개선 피드백을 제공하는
-                        학습 서비스입니다.
+                        사용자가 선택한 주제와 입장에 따라 GPT와 토론하고,
+                        종료 후 자동 평가와 개선 피드백을 제공하는
+                        AI 기반 토론 학습 서비스입니다.
                     </p>
 
                     <p>
-                        사용자는 토론 주제에 대한 자신의 의견을 작성하고,
-                        AI의 반대 의견을 확인하며 논리적으로 답변할 수 있습니다.
-                        토론이 끝나면 OpenAI API를 통해 내용을 분석하고
-                        점수와 상세 피드백을 제공합니다.
+                        사용자는
+                        <strong>토론 주제·난이도·찬반 입장</strong>을 선택하고,
+                        GPT는 사용자의 반대 입장에서 의견을 제시합니다.
+                        사용자는 GPT의 반론에 다시 답변하며
+                        토론을 이어갈 수 있습니다.
                     </p>
 
                     <p>
-                        단순한 AI 응답 출력에서 끝내지 않고,
-                        회원별 토론 결과와 점수, 피드백을 저장해
-                        이전 학습 기록을 다시 확인할 수 있도록 구현했습니다.
+                        토론 종료 후에는 전체 내용을 분석해
+                        <strong>
+                            8개 평가 기준에 따른 점수,
+                            종합 피드백,
+                            사용자 문장별 개선안과 수정 이유
+                        </strong>를 제공합니다.
                     </p>
+
+                    <p>
+                        팀장으로 프로젝트 기획과 일정 관리를 담당했으며,
+                        Spring Boot 백엔드와 MySQL 데이터베이스,
+                        웹 화면 구현을 맡았습니다.
+                    </p>
+
                 </section>
 
+
                 <!-- =====================================================
-                     2. 구현 범위
+                     2. 담당 역할
                 ====================================================== -->
                 <section
                         class="content-section"
                         id="role"
                 >
+
                     <h2>
                         <span>2.</span>
-                        구현 범위
+                        담당 역할
                     </h2>
 
                     <ul class="simple-list">
+
                         <li>
-                            <strong>토론 진행</strong>
+                            <strong>팀장·프로젝트 기획</strong>
 
                             <span>
-                                사용자가 주제에 대한 의견을 작성하고,
-                                GPT의 반론을 바탕으로 토론을 이어가는
-                                흐름을 구현했습니다.
+                                프로젝트 주제와 기능 흐름을 정리하고,
+                                팀원 역할 분배와 일정 관리를 담당했습니다.
                             </span>
                         </li>
 
                         <li>
-                            <strong>자동 채점</strong>
+                            <strong>AI 토론 기능</strong>
 
                             <span>
-                                토론 종료 후 전체 대화 내용을 OpenAI API에 전달하고,
-                                논리성과 표현을 기준으로 점수를 생성했습니다.
+                                사용자가 선택한 주제·난이도·찬반 입장을
+                                OpenAI 요청에 반영하고,
+                                GPT가 반대 입장에서 토론하도록 구현했습니다.
                             </span>
                         </li>
 
                         <li>
-                            <strong>문장별 피드백</strong>
+                            <strong>자동 평가·피드백</strong>
 
                             <span>
-                                사용자의 문장을 분석해
-                                개선이 필요한 부분과 수정 방향을
-                                문장 단위로 제공했습니다.
+                                토론 종료 후 전체 내용을 평가해
+                                8개 기준의 점수와 종합 피드백,
+                                사용자 문장별 개선안과 수정 이유를 생성했습니다.
                             </span>
                         </li>
 
                         <li>
-                            <strong>회원·기록 관리</strong>
+                            <strong>토론 기록 관리</strong>
 
                             <span>
-                                Spring Security 기반 인증을 적용하고,
-                                회원별 토론 결과와 점수,
-                                피드백 이력을 MySQL에 저장했습니다.
+                                사용자와 GPT의 메시지를 토론 세션 단위로 저장하고,
+                                회원별 이전 토론 결과를 다시 조회할 수 있도록 구현했습니다.
                             </span>
                         </li>
+
+                        <li>
+                            <strong>인증·웹 화면</strong>
+
+                            <span>
+                                Spring Security를 적용해 회원별 접근을 제어하고,
+                                Thymeleaf 기반 토론·평가·이력 조회 화면을 구현했습니다.
+                            </span>
+                        </li>
+
                     </ul>
+
                 </section>
+
 
                 <!-- =====================================================
                      3. 기술 스택
@@ -394,25 +441,20 @@
                         class="content-section"
                         id="stack"
                 >
+
                     <h2>
                         <span>3.</span>
                         기술 스택
                     </h2>
 
                     <div class="stack-groups">
+
                         <div>
                             <strong>Backend</strong>
 
                             <p>
-                                Java 17 · Spring Boot 3.3.4
-                            </p>
-                        </div>
-
-                        <div>
-                            <strong>Persistence</strong>
-
-                            <p>
-                                Spring Data JPA · MySQL
+                                Java 17 · Spring Boot 3.3.4 ·
+                                Spring Data JPA
                             </p>
                         </div>
 
@@ -420,7 +462,7 @@
                             <strong>Security</strong>
 
                             <p>
-                                Spring Security · Thymeleaf Security
+                                Spring Security
                             </p>
                         </div>
 
@@ -428,7 +470,16 @@
                             <strong>AI</strong>
 
                             <p>
-                                OpenAI API · gpt-4o-mini · WebClient
+                                OpenAI Chat Completions API ·
+                                Spring WebFlux (WebClient)
+                            </p>
+                        </div>
+
+                        <div>
+                            <strong>Database</strong>
+
+                            <p>
+                                MySQL
                             </p>
                         </div>
 
@@ -441,14 +492,17 @@
                         </div>
 
                         <div>
-                            <strong>Communication</strong>
+                            <strong>Build</strong>
 
                             <p>
-                                Spring Web · WebSocket · WebFlux
+                                Gradle 8.10.2
                             </p>
                         </div>
+
                     </div>
+
                 </section>
+
 
                 <!-- =====================================================
                      4. 아키텍처와 주요 기능
@@ -457,155 +511,199 @@
                         class="content-section"
                         id="architecture"
                 >
+
                     <h2>
                         <span>4.</span>
                         아키텍처와 주요 기능
                     </h2>
 
+
                     <h3 class="sub-title">
-                        4.1 서비스 처리 흐름
+                        4.1 AI 토론 처리 흐름
                     </h3>
 
                     <div
                             class="logitalk-flow"
-                            aria-label="LogiTalk 서비스 처리 흐름"
+                            aria-label="LogiTalk AI 토론 처리 흐름"
                     >
+
                         <div class="logitalk-flow-box">
+
                             <strong>Client</strong>
 
                             <span>
-                                Thymeleaf 화면<br>
-                                토론 내용 입력
+                                주제·난이도·입장 선택<br>
+                                사용자 의견 입력
                             </span>
+
                         </div>
 
+
                         <div class="logitalk-flow-arrow">
+
                             <i
                                     class="fa fa-arrow-right"
                                     aria-hidden="true"
                             ></i>
+
                         </div>
 
+
                         <div class="logitalk-flow-box">
+
                             <strong>Spring Boot</strong>
 
                             <span>
-                                인증·토론·채점<br>
-                                피드백 저장
+                                프롬프트 구성<br>
+                                토론·평가 요청 처리
                             </span>
+
                         </div>
 
+
                         <div class="logitalk-flow-arrow">
+
                             <i
                                     class="fa fa-arrow-right"
                                     aria-hidden="true"
                             ></i>
+
                         </div>
 
+
                         <div class="logitalk-flow-box">
+
                             <strong>OpenAI API</strong>
 
                             <span>
                                 반론 생성<br>
                                 점수·피드백 생성
                             </span>
+
                         </div>
+
                     </div>
+
+
+                    <h3 class="sub-title">
+                        4.2 토론 기록 저장 흐름
+                    </h3>
 
                     <div
                             class="logitalk-flow"
-                            aria-label="LogiTalk 데이터 저장 흐름"
+                            aria-label="LogiTalk 토론 기록 저장 흐름"
                     >
+
                         <div class="logitalk-flow-box">
-                            <strong>User</strong>
+
+                            <strong>Debate Session</strong>
 
                             <span>
-                                회원 정보
+                                주제·난이도·입장<br>
+                                토론 세션
                             </span>
+
                         </div>
 
+
                         <div class="logitalk-flow-arrow">
+
                             <i
                                     class="fa fa-arrow-right"
                                     aria-hidden="true"
                             ></i>
+
                         </div>
+
 
                         <div class="logitalk-flow-box">
-                            <strong>Debate Result</strong>
+
+                            <strong>Messages</strong>
 
                             <span>
-                                주제·대화 내용<br>
-                                점수·전체 평가
+                                사용자 메시지<br>
+                                GPT 메시지
                             </span>
+
                         </div>
 
+
                         <div class="logitalk-flow-arrow">
+
                             <i
                                     class="fa fa-arrow-right"
                                     aria-hidden="true"
                             ></i>
+
                         </div>
+
 
                         <div class="logitalk-flow-box">
-                            <strong>MySQL</strong>
+
+                            <strong>Evaluation</strong>
 
                             <span>
-                                토론 이력<br>
-                                문장별 피드백
+                                점수·총평<br>
+                                문장별 개선 피드백
                             </span>
+
                         </div>
+
                     </div>
 
+
                     <h3 class="sub-title">
-                        4.2 주요 기능
+                        4.3 주요 기능
                     </h3>
 
                     <ul class="simple-list compact">
-                        <li>
-                            <strong>토론 주제 선택</strong>
 
-                            사용자가 토론할 주제를 선택하고
-                            자신의 의견을 입력합니다.
+                        <li>
+                            <strong>토론 조건 선택</strong>
+
+                            사용자가 주제·난이도와
+                            찬반 입장을 선택합니다.
                         </li>
 
                         <li>
-                            <strong>AI 반론 생성</strong>
+                            <strong>GPT 반대 입장 토론</strong>
 
-                            OpenAI API가 사용자의 주장에 대한
-                            반대 의견을 생성합니다.
+                            선택한 조건을 프롬프트에 반영해
+                            GPT가 사용자와 반대되는 입장에서 토론합니다.
                         </li>
 
                         <li>
-                            <strong>자동 점수 산출</strong>
+                            <strong>토론 기록 저장</strong>
 
-                            전체 토론 내용을 분석해
-                            종합 점수를 제공합니다.
+                            사용자와 GPT의 메시지를
+                            토론 세션 단위로 저장합니다.
                         </li>
 
                         <li>
-                            <strong>전체 평가</strong>
+                            <strong>8개 기준 자동 평가</strong>
 
-                            논리 전개와 표현에 대한
-                            종합적인 피드백을 제공합니다.
+                            토론 종료 후 전체 내용을 분석해
+                            평가 기준별 점수와 종합 피드백을 제공합니다.
                         </li>
 
                         <li>
-                            <strong>문장별 개선</strong>
+                            <strong>문장별 개선 피드백</strong>
 
-                            각 문장의 문제점과
-                            구체적인 개선 방향을 제공합니다.
+                            사용자가 작성한 문장에 대해
+                            개선안과 수정 이유를 제공합니다.
                         </li>
 
                         <li>
-                            <strong>토론 이력</strong>
+                            <strong>회원별 토론 이력</strong>
 
-                            회원별 토론 결과를 저장하고
-                            과거 학습 기록을 조회합니다.
+                            Spring Security를 적용해
+                            회원별 토론 기록을 분리하고 조회합니다.
                         </li>
+
                     </ul>
 
                 </section>
+
 
                 <!-- =====================================================
                      5. 기술적 의사결정
@@ -614,116 +712,245 @@
                         class="content-section"
                         id="decisions"
                 >
+
                     <h2>
                         <span>5.</span>
                         기술적 의사결정
                     </h2>
 
+
+                    <!-- =================================================
+                         5-1. AI 토론 및 평가 구조
+                    ================================================== -->
                     <article class="troubleshooting">
+
                         <h3>
-                            GPT 결과를 점수와 문장별 피드백으로 분리
+                            프롬프트 구조화를 통한 AI 토론·자동 평가 기능 구현
                         </h3>
+
 
                         <h4 class="decision-label">
                             [문제]
                         </h4>
 
                         <p>
-                            GPT가 자유로운 문장으로만 결과를 반환하면
-                            점수, 전체 평가와 문장별 피드백의 위치가
-                            요청마다 달라질 수 있었습니다.
+                            단순히 사용자의 문장을 OpenAI API에 전달하면
+                            GPT가 어떤 입장에서 답해야 하는지,
+                            어느 수준의 난이도로 토론해야 하는지
+                            명확하게 유지하기 어려웠습니다.
                         </p>
 
                         <p>
-                            응답 형식이 일정하지 않으면
-                            화면에서 각 항목을 분리해 보여주거나
-                            데이터베이스에 저장하기 어려웠습니다.
+                            평가 단계에서도 자유로운 형식의 답변만 받으면
+                            <strong>
+                                점수·종합 평가·문장별 개선 피드백
+                            </strong>을
+                            화면과 데이터 구조에 일관되게 반영하기 어려웠습니다.
                         </p>
 
+
                         <h4 class="decision-label">
-                            [기술적 의사결정]
+                            [분석 및 기술적 의사결정]
                         </h4>
 
                         <p>
-                            채점 요청 시 필요한 결과 항목을 명확하게 정의하고,
-                            점수, 전체 평가, 문장별 피드백을
-                            서로 구분해 반환하도록 요청 구조를 설계했습니다.
+                            AI에게 하나의 역할만 맡기기보다
+                            <strong>토론과 평가의 목적을 구분</strong>하고,
+                            각 요청에 필요한 조건을 프롬프트에 명시했습니다.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <strong>토론:</strong>
+                                주제·난이도·사용자 입장과
+                                GPT가 맡아야 할 반대 입장을 명시
+                            </li>
+
+                            <li>
+                                <strong>평가:</strong>
+                                전체 토론 내용을 기준으로
+                                8개 평가 항목과 종합 피드백 생성
+                            </li>
+
+                            <li>
+                                <strong>문장 개선:</strong>
+                                사용자 문장별 개선안과
+                                수정 이유 생성
+                            </li>
+
+                        </ul>
+
+                        <p>
+                            외부 AI API 호출은
+                            <strong>WebClient</strong>를 통해 처리하고,
+                            OpenAI의 응답을 서비스에서
+                            토론·평가 화면에 필요한 데이터로 전달하도록 구성했습니다.
+                        </p>
+
+
+                        <h4 class="decision-label">
+                            [구현 및 검증]
+                        </h4>
+
+                        <p>
+                            사용자가 선택한
+                            <strong>주제·난이도·찬반 입장</strong>을
+                            토론 요청에 포함해 GPT의 역할을 유지하도록 했습니다.
                         </p>
 
                         <p>
-                            서비스 계층에서는 OpenAI 응답을
-                            화면과 저장 구조에 맞는 데이터로 변환한 뒤
-                            사용자에게 전달하도록 역할을 분리했습니다.
+                            토론이 종료되면 저장된 전체 대화를 기준으로
+                            별도의 평가 요청을 보내
+                            <strong>
+                                평가 점수·종합 피드백·문장별 개선 내용
+                            </strong>을 생성했습니다.
                         </p>
+
 
                         <h4 class="decision-label">
                             [결과]
                         </h4>
 
                         <ul>
+
                             <li>
-                                점수와 피드백 영역을
-                                화면에서 안정적으로 분리
+                                선택한 조건에 따라
+                                <strong>GPT가 반대 입장에서 토론</strong>하도록 구현
                             </li>
 
                             <li>
-                                토론 결과를 구조화해
-                                회원별 학습 이력으로 저장
+                                <strong>8개 평가 기준</strong>을 기반으로
+                                자동 채점과 종합 피드백 제공
                             </li>
 
                             <li>
-                                OpenAI 응답 처리와
-                                화면 렌더링 책임 분리
+                                사용자가 작성한 문장마다
+                                <strong>개선안과 수정 이유</strong> 제공
                             </li>
+
+                            <li>
+                                단순 AI 대화를 넘어
+                                <strong>토론 후 학습까지 이어지는 흐름</strong> 구성
+                            </li>
+
                         </ul>
+
                     </article>
 
+
+                    <!-- =================================================
+                         5-2. 토론 기록 구조
+                    ================================================== -->
                     <article class="troubleshooting">
+
                         <h3>
-                            OpenAI API 설정을 환경변수로 분리
+                            토론 세션 기반 메시지·평가 결과 저장
                         </h3>
+
 
                         <h4 class="decision-label">
                             [문제]
                         </h4>
 
                         <p>
-                            OpenAI API 키를 설정 파일에 직접 작성하면
-                            저장소에 민감한 정보가 포함될 위험이 있었습니다.
-                            모델을 변경할 때마다 코드나 설정 파일을
-                            직접 수정해야 하는 문제도 있었습니다.
+                            AI와의 토론을 화면에서 한 번 보여주는 것으로 끝내면
+                            사용자가 이전에 어떤 주제로 토론했고,
+                            어떤 피드백을 받았는지 다시 확인할 수 없었습니다.
                         </p>
 
+                        <p>
+                            또한 사용자 메시지와 GPT 응답,
+                            최종 평가 결과가 서로 연결되지 않으면
+                            하나의 토론 단위로 학습 기록을 관리하기 어려웠습니다.
+                        </p>
+
+
                         <h4 class="decision-label">
-                            [기술적 의사결정]
+                            [분석 및 기술적 의사결정]
                         </h4>
 
                         <p>
-                            API 키는 OPENAI_API_KEY 환경변수로 주입하고,
-                            사용할 모델은 OPENAI_MODEL 값으로
-                            변경할 수 있도록 분리했습니다.
+                            하나의 토론을 기준으로
+                            메시지와 평가 결과를 연결하기 위해
+                            <strong>토론 세션 단위로 기록을 관리</strong>했습니다.
                         </p>
+
+                        <p>
+                            사용자와 GPT의 메시지를 같은 토론 세션에 저장하고,
+                            토론 종료 후 생성된 점수와 피드백 역시
+                            해당 토론 기록과 연결했습니다.
+                        </p>
+
+                        <p>
+                            Spring Security를 적용해
+                            로그인한 사용자가
+                            <strong>자신의 토론 기록만 조회</strong>할 수 있도록
+                            접근 범위를 분리했습니다.
+                        </p>
+
+
+                        <h4 class="decision-label">
+                            [구현 및 검증]
+                        </h4>
+
+                        <ul>
+
+                            <li>
+                                토론 진행 중
+                                <strong>사용자·GPT 메시지 저장</strong>
+                            </li>
+
+                            <li>
+                                토론 종료 후
+                                <strong>점수·종합 평가·문장별 피드백 저장</strong>
+                            </li>
+
+                            <li>
+                                회원과 토론 세션을 연결해
+                                <strong>회원별 이전 토론 이력 조회</strong>
+                            </li>
+
+                            <li>
+                                Spring Security를 통한
+                                <strong>회원별 기록 접근 제어</strong>
+                            </li>
+
+                        </ul>
+
 
                         <h4 class="decision-label">
                             [결과]
                         </h4>
 
                         <ul>
+
                             <li>
-                                API 키가 저장소에 노출되는 위험 감소
+                                AI 대화를 일회성 응답이 아닌
+                                <strong>학습 기록으로 저장</strong>
                             </li>
 
                             <li>
-                                실행 환경별 OpenAI 설정 분리
+                                사용자·GPT 메시지와 평가 결과를
+                                <strong>하나의 토론 단위로 관리</strong>
                             </li>
 
                             <li>
-                                코드 수정 없이
-                                사용할 모델 변경 가능
+                                사용자가 과거 토론과 피드백을
+                                <strong>다시 조회할 수 있는 학습 이력 구성</strong>
                             </li>
+
+                            <li>
+                                회원별 기록을 분리해
+                                <strong>토론 데이터 접근 범위 제어</strong>
+                            </li>
+
                         </ul>
+
                     </article>
+
                 </section>
+
 
                 <!-- =====================================================
                      6. 결과 및 회고
@@ -732,33 +959,73 @@
                         class="content-section"
                         id="retrospective"
                 >
+
                     <h2>
                         <span>6.</span>
                         결과 및 회고
                     </h2>
 
                     <p class="section-lead">
-                        AI 기능은 응답을 받아 화면에 출력하는 것보다,
-                        사용자가 학습에 활용할 수 있는 형태로
-                        결과를 정리하는 과정이 중요했습니다.
+                        AI 기능은 API의 응답을 화면에 보여주는 것보다,
+                        서비스의 목적에 맞게 역할과 결과 구조를 정의하는 것이 중요했습니다.
                     </p>
 
-                    <p>
-                        OpenAI API를 연동하면서
-                        같은 요청에도 응답 표현이 달라질 수 있다는 점을 경험했습니다.
-                        따라서 필요한 결과 항목을 명확하게 나누고,
-                        서비스에서 응답을 가공해
-                        일정한 화면과 저장 구조로 전달하도록 설계했습니다.
-                    </p>
+                    <ul class="simple-list">
+
+                        <li>
+                            <strong>AI 토론</strong>
+
+                            <span>
+                                주제·난이도·찬반 입장을 프롬프트에 반영해
+                                GPT가 사용자의 반대 입장에서
+                                토론을 이어가도록 구현했습니다.
+                            </span>
+                        </li>
+
+                        <li>
+                            <strong>자동 평가</strong>
+
+                            <span>
+                                토론 종료 후 전체 내용을 기준으로
+                                8개 평가 항목의 점수와 종합 피드백을 생성해
+                                단순 대화를 학습 결과로 확장했습니다.
+                            </span>
+                        </li>
+
+                        <li>
+                            <strong>문장별 개선</strong>
+
+                            <span>
+                                사용자의 문장마다 개선안과 이유를 제공해
+                                어떤 부분을 수정해야 하는지
+                                구체적으로 확인할 수 있도록 했습니다.
+                            </span>
+                        </li>
+
+                        <li>
+                            <strong>학습 이력</strong>
+
+                            <span>
+                                사용자·GPT 메시지와 평가 결과를
+                                토론 세션 단위로 저장해
+                                이전 학습 기록을 다시 조회할 수 있도록 했습니다.
+                            </span>
+                        </li>
+
+                    </ul>
 
                     <p>
-                        또한 사용자별 토론 기록을 저장하면서
-                        AI 응답을 일회성 결과로 끝내지 않고,
-                        이전 결과와 비교할 수 있는 학습 데이터로
-                        활용하는 구조를 만들었습니다.
+                        이 프로젝트를 통해
+                        <strong>
+                            AI를 서비스에 적용할 때는 모델의 답변 자체보다
+                            어떤 역할을 부여하고,
+                            결과를 서비스 데이터와 어떻게 연결할 것인지가 중요하다
+                        </strong>는 점을 경험했습니다.
                     </p>
+
 
                     <div class="bottom-actions">
+
                         <a
                                 class="project-button"
                                 href="https://github.com/giljung8228/Logitalk"
@@ -774,16 +1041,22 @@
                         >
                             다른 프로젝트 보기
                         </a>
+
                     </div>
+
                 </section>
 
             </article>
         </div>
     </section>
+
 </main>
 
+
 <footer class="project-footer">
+
     <div>
+
         <p>
             © <span id="currentYear"></span> Choi Giljung.
         </p>
@@ -791,115 +1064,238 @@
         <a href="#overview">
             맨 위로
         </a>
+
     </div>
+
 </footer>
+
 
 <script>
     (() => {
-        const currentYear = document.getElementById("currentYear");
+
+        /* =====================================================
+           현재 연도
+        ====================================================== */
+        const currentYear =
+            document.getElementById("currentYear");
 
         if (currentYear) {
-            currentYear.textContent = new Date().getFullYear();
+            currentYear.textContent =
+                new Date().getFullYear();
         }
 
+
+        /* =====================================================
+           목차 링크와 연결 섹션
+        ====================================================== */
         const tocLinks = [
             ...document.querySelectorAll(".project-toc a")
         ];
 
         const sections = tocLinks
             .map(link => {
-                const href = link.getAttribute("href");
+
+                const href =
+                    link.getAttribute("href");
+
                 return document.querySelector(href);
+
             })
             .filter(Boolean);
 
-        if (tocLinks.length === 0 || sections.length === 0) {
+
+        if (
+            tocLinks.length === 0 ||
+            sections.length === 0
+        ) {
             return;
         }
 
+
+        /* =====================================================
+           활성 목차 변경
+        ====================================================== */
         function setActive(sectionId) {
+
             tocLinks.forEach(link => {
+
                 link.classList.toggle(
                     "active",
-                    link.getAttribute("href") === `#${sectionId}`
+                    link.getAttribute("href") ===
+                    `#${sectionId}`
                 );
+
             });
+
         }
 
+
+        /* =====================================================
+           현재 보고 있는 섹션 계산
+        ====================================================== */
         function updateActiveSection() {
+
             const activationLine = 180;
 
-            let activeSection = sections[0];
+            let activeSection =
+                sections[0];
+
 
             for (const section of sections) {
-                const top = section.getBoundingClientRect().top;
+
+                const top =
+                    section
+                        .getBoundingClientRect()
+                        .top;
 
                 if (top <= activationLine) {
+
                     activeSection = section;
+
                 } else {
+
                     break;
+
                 }
+
             }
 
+
+            /*
+             * 마지막 섹션의 내용이 짧은 경우
+             * 기준선까지 올라오지 못할 수 있으므로
+             * 페이지 하단 도달 시 마지막 섹션 활성화
+             */
             const reachedBottom =
-                window.innerHeight + window.scrollY >=
+                window.innerHeight +
+                window.scrollY >=
                 document.documentElement.scrollHeight - 8;
 
+
             if (reachedBottom) {
-                activeSection = sections[sections.length - 1];
+
+                activeSection =
+                    sections[sections.length - 1];
+
             }
 
+
             setActive(activeSection.id);
+
         }
 
+
+        /* =====================================================
+           스크롤 이벤트 최적화
+        ====================================================== */
         let ticking = false;
 
+
         function handleScroll() {
+
             if (ticking) {
                 return;
             }
 
+
             ticking = true;
 
+
             window.requestAnimationFrame(() => {
+
                 updateActiveSection();
+
                 ticking = false;
+
             });
+
         }
 
+
+        /* =====================================================
+           목차 클릭
+        ====================================================== */
         tocLinks.forEach(link => {
-            link.addEventListener("click", () => {
-                const targetId =
-                    link.getAttribute("href").replace("#", "");
 
-                setActive(targetId);
+            link.addEventListener(
+                "click",
+                () => {
 
-                setTimeout(() => {
-                    updateActiveSection();
-                }, 0);
-            });
+                    const targetId =
+                        link
+                            .getAttribute("href")
+                            .replace("#", "");
+
+
+                    setActive(targetId);
+
+
+                    setTimeout(() => {
+
+                        updateActiveSection();
+
+                    }, 0);
+
+                }
+            );
+
         });
 
-        window.addEventListener("hashchange", () => {
-            window.requestAnimationFrame(updateActiveSection);
-        });
 
+        /* =====================================================
+           hash 변경
+        ====================================================== */
+        window.addEventListener(
+            "hashchange",
+            () => {
+
+                window.requestAnimationFrame(
+                    updateActiveSection
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           scroll
+        ====================================================== */
         window.addEventListener(
             "scroll",
             handleScroll,
-            { passive: true }
+            {
+                passive: true
+            }
         );
 
+
+        /* =====================================================
+           resize
+        ====================================================== */
         window.addEventListener(
             "resize",
             updateActiveSection
         );
 
-        window.addEventListener("load", () => {
-            window.requestAnimationFrame(updateActiveSection);
-        });
 
+        /* =====================================================
+           load
+        ====================================================== */
+        window.addEventListener(
+            "load",
+            () => {
+
+                window.requestAnimationFrame(
+                    updateActiveSection
+                );
+
+            }
+        );
+
+
+        /* 최초 1회 실행 */
         updateActiveSection();
+
     })();
 </script>
 
