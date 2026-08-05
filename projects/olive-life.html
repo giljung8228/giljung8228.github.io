@@ -36,27 +36,39 @@
 </head>
 
 <body class="olive-page">
+
 <header class="project-header">
     <div class="project-header-inner">
+
         <a class="project-brand" href="../index.html#home">
             <span class="brand-mark">GJ</span>
             <span>CHOI GILJUNG</span>
         </a>
 
         <nav class="project-header-nav" aria-label="프로젝트 페이지 메뉴">
-            <a href="../index.html#projects">Projects</a>
+            <a href="../index.html#projects">
+                Projects
+            </a>
+
             <a href="https://github.com/olive-life-team/Olive-Life"
                target="_blank"
                rel="noopener noreferrer">
                 GitHub
             </a>
         </nav>
+
     </div>
 </header>
 
+
 <main>
+
+    <!-- =====================================================
+         프로젝트 상단 소개
+    ====================================================== -->
     <section class="project-intro" id="overview">
         <div class="project-intro-inner">
+
             <h1>Olive-Life</h1>
 
             <p class="project-intro-description">
@@ -65,7 +77,11 @@
             </p>
 
             <p class="project-intro-meta">
-                2026.04.08 ~ 2026.04.28&nbsp;&nbsp;·&nbsp;&nbsp;백엔드 4명&nbsp;&nbsp;·&nbsp;&nbsp;팀장
+                2026.04.08 ~ 2026.04.28
+                &nbsp;&nbsp;·&nbsp;&nbsp;
+                백엔드 4명
+                &nbsp;&nbsp;·&nbsp;&nbsp;
+                팀장
             </p>
 
             <div class="project-tags" aria-label="핵심 기술">
@@ -78,6 +94,7 @@
             </div>
 
             <div class="project-intro-actions">
+
                 <a class="project-button"
                    href="https://github.com/olive-life-team/Olive-Life"
                    target="_blank"
@@ -86,18 +103,28 @@
                     GitHub 저장소
                 </a>
 
-                <a class="project-button secondary" href="../index.html#projects">
+                <a class="project-button secondary"
+                   href="../index.html#projects">
                     <i class="fa fa-arrow-left" aria-hidden="true"></i>
                     프로젝트 목록
                 </a>
+
             </div>
+
         </div>
     </section>
 
+
+    <!-- =====================================================
+         프로젝트 본문
+    ====================================================== -->
     <section class="project-document">
         <div class="project-layout">
+
+            <!-- 왼쪽 목차 -->
             <aside class="project-sidebar">
                 <nav class="project-toc" aria-label="프로젝트 목차">
+
                     <p class="toc-title">목차</p>
 
                     <a href="#overview-section">1. 프로젝트 소개</a>
@@ -106,95 +133,174 @@
                     <a href="#architecture">4. 아키텍처와 주요 기능</a>
                     <a href="#decisions">5. 기술적 의사결정</a>
                     <a href="#retrospective">6. 결과 및 회고</a>
+
                 </nav>
             </aside>
 
+
+            <!-- 오른쪽 콘텐츠 -->
             <article class="project-content">
+
                 <div class="project-cover">
                     <img src="../img/olive-life/cover.png"
                          alt="Olive-Life 프로젝트 대표 이미지">
                 </div>
 
+
+                <!-- =====================================================
+                     1. 프로젝트 소개
+                ====================================================== -->
                 <section class="content-section" id="overview-section">
-                    <h2><span>1.</span> 프로젝트 소개</h2>
+
+                    <h2>
+                        <span>1.</span>
+                        프로젝트 소개
+                    </h2>
 
                     <p class="section-lead">
-                        실제 커머스 운영 환경에서 발생할 수 있는 검색 성능,
-                        데이터 정합성, 실시간 문의, 배포 자동화 문제를 검증했습니다.
+                        커머스 서비스에서 발생할 수 있는
+                        검색 성능과 배포·인프라 문제를 직접 분석하고 개선했습니다.
                     </p>
 
                     <p>
-                        Olive-Life는 상품 검색, 장바구니, 주문·결제, 쿠폰·포인트,
-                        실시간 CS 채팅과 관리자 기능을 구현한 뷰티 커머스 백엔드 프로젝트입니다.
-                        단순 CRUD 구현을 넘어 캐시 전략, 동시성 제어, 복합 인덱스,
-                        Redis Pub/Sub과 AWS 기반 CI/CD를 적용했습니다.
+                        Olive-Life는 상품 검색부터 장바구니, 주문·결제,
+                        쿠폰·포인트, 실시간 CS 채팅과 관리자 기능까지 구현한
+                        <strong>Spring Boot 기반 뷰티 커머스 백엔드 프로젝트</strong>입니다.
+                    </p>
+
+                    <p>
+                        팀장으로 역할 분배와 일정 조율을 담당했으며,
+                        <strong>
+                            상품 검색 인덱스 최적화,
+                            Docker·AWS 인프라 구성,
+                            GitHub Actions 기반 CI/CD 구축
+                        </strong>을 맡았습니다.
                     </p>
 
                 </section>
 
+
+                <!-- =====================================================
+                     2. 담당 역할
+                ====================================================== -->
                 <section class="content-section" id="role">
-                    <h2><span>2.</span> 담당 역할</h2>
+
+                    <h2>
+                        <span>2.</span>
+                        담당 역할
+                    </h2>
 
                     <ul class="simple-list">
+
                         <li>
-                            <strong>팀장·프로젝트 기반</strong>
+                            <strong>팀장·개발 환경</strong>
                             <span>
                                 역할 분배와 일정 조율을 담당하고,
                                 Git 초기 설정과 Docker 기반 로컬 개발 환경을 구성했습니다.
                             </span>
                         </li>
+
                         <li>
-                            <strong>검색 인덱스 최적화</strong>
+                            <strong>상품 검색 인덱스 최적화</strong>
                             <span>
-                                상품 검색 쿼리의 실행 계획을 분석하고,
-                                실제 조회 조건에 맞는 복합 인덱스를 설계해 성능을 검증했습니다.
+                                상품 검색 SQL의 실행 계획을 분석하고,
+                                실제 검색 조건과 정렬 순서에 맞는 복합 인덱스를 설계해
+                                적용 전후 성능을 검증했습니다.
                             </span>
                         </li>
+
                         <li>
                             <strong>AWS·CI/CD</strong>
                             <span>
-                                GitHub Actions, ECR, EC2, RDS, ElastiCache와 SSM을 연결하고,
-                                GitHub Secrets와 Parameter Store의 책임을 분리했습니다.
+                                EC2에 종속되어 있던 MySQL·Redis를
+                                RDS·ElastiCache로 분리하고,
+                                GitHub Actions·ECR·SSM을 연결해
+                                배포 과정을 자동화했습니다.
                             </span>
                         </li>
+
                     </ul>
+
                 </section>
 
+
+                <!-- =====================================================
+                     3. 기술 스택
+                ====================================================== -->
                 <section class="content-section" id="stack">
-                    <h2><span>3.</span> 기술 스택</h2>
+
+                    <h2>
+                        <span>3.</span>
+                        기술 스택
+                    </h2>
 
                     <div class="stack-groups">
+
                         <div>
                             <strong>Backend</strong>
-                            <p>Java 17 · Spring Boot · Spring Data JPA · Spring Security · JWT</p>
+                            <p>
+                                Java 17 · Spring Boot 3.3.6 ·
+                                Spring Data JPA · Spring Security ·
+                                QueryDSL 6.10.1 · JJWT 0.12.7
+                            </p>
                         </div>
+
                         <div>
                             <strong>Database &amp; Cache</strong>
-                            <p>MySQL · Redis · Caffeine · Redis Pub/Sub</p>
+                            <p>
+                                MySQL · Redis · Redisson 3.27.2 · Caffeine
+                            </p>
                         </div>
+
                         <div>
                             <strong>Realtime</strong>
-                            <p>WebSocket · STOMP · ChannelInterceptor</p>
+                            <p>
+                                WebSocket · STOMP · Redis Pub/Sub
+                            </p>
                         </div>
+
                         <div>
                             <strong>Test &amp; Monitoring</strong>
-                            <p>JUnit 5 · k6 · Grafana · InfluxDB · Postman</p>
+                            <p>
+                                JUnit 5 · k6 · Grafana · InfluxDB
+                            </p>
                         </div>
+
                         <div>
                             <strong>Infrastructure</strong>
-                            <p>Docker · Docker Compose · AWS EC2 · RDS · ElastiCache · ECR · SSM</p>
+                            <p>
+                                Docker · AWS EC2 · RDS ·
+                                ElastiCache · ECR · SSM
+                            </p>
                         </div>
+
                         <div>
                             <strong>CI/CD</strong>
-                            <p>GitHub Actions · GitHub Secrets · AWS Parameter Store</p>
+                            <p>
+                                GitHub Actions · GitHub Secrets ·
+                                AWS Parameter Store
+                            </p>
                         </div>
+
                     </div>
+
                 </section>
 
-                <section class="content-section" id="architecture">
-                    <h2><span>4.</span> 아키텍처와 주요 기능</h2>
 
-                    <h3 class="sub-title">4.1 서비스 아키텍처</h3>
+                <!-- =====================================================
+                     4. 아키텍처와 주요 기능
+                ====================================================== -->
+                <section class="content-section" id="architecture">
+
+                    <h2>
+                        <span>4.</span>
+                        아키텍처와 주요 기능
+                    </h2>
+
+
+                    <h3 class="sub-title">
+                        4.1 서비스 아키텍처
+                    </h3>
 
                     <div class="architecture-image">
                         <img src="../img/olive-life/service-architecture.png"
@@ -202,11 +308,16 @@
                     </div>
 
                     <p class="image-description">
-                        상품 검색은 DB 직접 조회, Caffeine 로컬 캐시, Redis 원격 캐시 전략을
-                        분리해 비교했습니다. 채팅은 WebSocket·STOMP와 Redis Pub/Sub으로 구성했습니다.
+                        Spring Boot를 중심으로 MySQL과 Redis를 사용하고,
+                        WebSocket·STOMP 기반 실시간 CS 채팅을 구성했습니다.
+                        상품 검색에서는 실제 검색 조건을 기준으로
+                        복합 인덱스를 설계하고 성능을 검증했습니다.
                     </p>
 
-                    <h3 class="sub-title">4.2 인프라 아키텍처</h3>
+
+                    <h3 class="sub-title">
+                        4.2 인프라 아키텍처
+                    </h3>
 
                     <div class="architecture-image">
                         <img src="../img/olive-life/infrastructure-architecture.png"
@@ -214,95 +325,372 @@
                     </div>
 
                     <p class="image-description">
-                        GitHub Actions에서 테스트와 Docker 이미지 빌드를 수행하고 ECR에 저장한 뒤,
-                        SSM을 통해 EC2에 배포했습니다. 운영 DB와 Redis는 RDS와 ElastiCache로 분리했습니다.
+                        GitHub Actions에서 테스트와 Docker 이미지 빌드를 수행하고
+                        이미지를 ECR에 저장한 뒤,
+                        SSM을 통해 EC2에 배포했습니다.
+                        MySQL과 Redis는
+                        <strong>RDS·ElastiCache로 분리</strong>해
+                        애플리케이션과 데이터 인프라의 책임을 나눴습니다.
                     </p>
 
-                    <h3 class="sub-title">4.3 주요 기능</h3>
+
+                    <h3 class="sub-title">
+                        4.3 주요 기능
+                    </h3>
 
                     <ul class="simple-list compact">
-                        <li><strong>상품 검색</strong> DB 직접 조회, 로컬 캐시, Redis 캐시와 인기 검색어를 제공합니다.</li>
-                        <li><strong>주문·결제</strong> 장바구니, 즉시결제, 쿠폰과 포인트 적용 흐름을 구현했습니다.</li>
-                        <li><strong>동시성 제어</strong> 선착순 쿠폰과 결제 상황에서 재고 및 데이터 정합성을 검증했습니다.</li>
-                        <li><strong>실시간 CS</strong> JWT 인증을 포함한 WebSocket·STOMP 기반 문의 채팅을 제공합니다.</li>
+
+                        <li>
+                            <strong>상품 검색</strong>
+                            상품 조회·검색과 인기 검색어 기능을 제공합니다.
+                        </li>
+
+                        <li>
+                            <strong>장바구니·주문·결제</strong>
+                            장바구니부터 주문·결제까지 이어지는 구매 흐름을 구현했습니다.
+                        </li>
+
+                        <li>
+                            <strong>쿠폰·포인트</strong>
+                            쿠폰과 포인트의 사용·적립·복구 기능을 제공합니다.
+                        </li>
+
+                        <li>
+                            <strong>실시간 CS</strong>
+                            WebSocket·STOMP 기반 실시간 고객 상담 기능을 제공합니다.
+                        </li>
+
+                        <li>
+                            <strong>인증·관리자</strong>
+                            JWT 기반 인증·인가와 관리자 기능을 제공합니다.
+                        </li>
+
                     </ul>
+
                 </section>
 
+
+                <!-- =====================================================
+                     5. 기술적 의사결정
+                ====================================================== -->
                 <section class="content-section" id="decisions">
-                    <h2><span>5.</span> 기술적 의사결정</h2>
 
+                    <h2>
+                        <span>5.</span>
+                        기술적 의사결정
+                    </h2>
+
+
+                    <!-- =================================================
+                         5-1. 상품 검색 인덱스 최적화
+                    ================================================== -->
                     <article class="troubleshooting">
-                        <h3>검색 조건과 정렬 순서에 맞춘 복합 인덱스 설계</h3>
 
-                        <h4 class="decision-label">[문제]</h4>
+                        <h3>
+                            복합 인덱스 설계 — 상품 검색 SQL 평균 실행 시간 63% 단축
+                        </h3>
+
+
+                        <h4 class="decision-label">
+                            [문제]
+                        </h4>
+
                         <p>
-                            category_id 단일 인덱스만 적용된 상품 검색 쿼리에서
-                            name 정렬로 인해 Using filesort가 발생했고,
-                            실행 계획상 예상 조회 행이 3,571건이었습니다.
+                            <strong>50,000건의 상품 데이터</strong>에서
+                            상품 검색 SQL을 확인한 결과,
+                            기존에는 <strong>category_id 단일 인덱스</strong>만 사용하고 있어
+                            status와 name 조건에 대한 추가 필터링이 필요했습니다.
                         </p>
 
-                        <h4 class="decision-label">[기술적 의사결정]</h4>
                         <p>
-                            category_id와 status로 범위를 좁힌 뒤
-                            name 접두어 검색과 정렬을 함께 처리하도록
-                            (category_id, status, name) 복합 인덱스를 설계했습니다.
-                            5만 건의 더미 데이터와 EXPLAIN, 반복 실행 시간으로 결과를 비교했습니다.
+                            또한
+                            <strong>ORDER BY name</strong>을 처리하는 과정에서
+                            <strong>Using filesort</strong>가 발생했고,
+                            EXPLAIN의 <strong>rows 추정치는 3,571건</strong>으로 확인됐습니다.
                         </p>
 
-                        <h4 class="decision-label">[결과]</h4>
+
+                        <h4 class="decision-label">
+                            [분석 및 기술적 의사결정]
+                        </h4>
+
+                        <p>
+                            실제 검색 쿼리는
+                            category_id와 status의 동등 조건으로 범위를 좁힌 뒤,
+                            name의 접두어 검색과 정렬을 수행하는 구조였습니다.
+                        </p>
+
+                        <p>
+                            따라서 동등 조건인
+                            <strong>category_id · status</strong>를 앞에 배치하고,
+                            접두어 검색과 정렬 대상인
+                            <strong>name</strong>을 마지막에 배치한
+                            <strong>
+                                (category_id, status, name)
+                            </strong>
+                            복합 인덱스를 설계했습니다.
+                        </p>
+
+
+                        <h4 class="decision-label">
+                            [구현 및 검증]
+                        </h4>
+
                         <ul>
-                            <li>조회 방식: ref → range</li>
-                            <li>예상 조회 행: 3,571건 → 350건</li>
-                            <li>Using filesort 제거, Using index 적용</li>
-                            <li>평균 실행 시간: 4.6ms → 1.7ms, 약 63.04% 개선</li>
+
+                            <li>
+                                <strong>JdbcTemplate.batchUpdate()</strong>로
+                                50,000건의 테스트 데이터 구성
+                            </li>
+
+                            <li>
+                                동일한 검색 SQL을 반복 실행해
+                                <strong>인덱스 적용 전후 실행 시간 비교</strong>
+                            </li>
+
+                            <li>
+                                <strong>EXPLAIN</strong>으로
+                                사용 인덱스와 rows 추정치 비교
+                            </li>
+
+                            <li>
+                                실행 계획의
+                                <strong>Using filesort 여부</strong>를
+                                적용 전후 비교
+                            </li>
+
                         </ul>
+
+
+                        <h4 class="decision-label">
+                            [결과]
+                        </h4>
+
+                        <ul>
+
+                            <li>
+                                상품 검색 SQL 평균 실행 시간
+                                <strong>4.6ms → 1.7ms</strong>,
+                                약 <strong>63% 단축</strong>
+                            </li>
+
+                            <li>
+                                EXPLAIN rows 추정치
+                                <strong>3,571건 → 350건</strong>,
+                                약 <strong>90% 감소</strong>
+                            </li>
+
+                            <li>
+                                <strong>Using filesort 제거</strong>
+                            </li>
+
+                            <li>
+                                실제 검색 조건에 맞는
+                                <strong>복합 인덱스를 활용하는 실행 계획으로 개선</strong>
+                            </li>
+
+                        </ul>
+
                     </article>
 
+
+                    <!-- =================================================
+                         5-2. AWS 및 CI/CD
+                    ================================================== -->
                     <article class="troubleshooting">
-                        <h3>CI와 운영 설정의 책임 분리</h3>
 
-                        <h4 class="decision-label">[문제]</h4>
+                        <h3>
+                            AWS 관리형 서비스 분리 및 CI/CD 자동화 — 배포 시간 80% 단축
+                        </h3>
+
+
+                        <h4 class="decision-label">
+                            [문제]
+                        </h4>
+
                         <p>
-                            테스트 환경에서 Redis Listener가 초기화되며
-                            RedisConnectionFailureException이 발생했고,
-                            비즈니스 로직과 무관하게 contextLoads 단계에서 CI가 실패했습니다.
-                            또한 배포 자격 증명과 운영 런타임 설정이 섞일 위험이 있었습니다.
+                            초기 환경에서는
+                            <strong>MySQL과 Redis가 EC2 로컬 환경에 종속</strong>되어 있어
+                            애플리케이션과 데이터 인프라가
+                            하나의 서버에 집중된 구조였습니다.
                         </p>
 
-                        <h4 class="decision-label">[기술적 의사결정]</h4>
                         <p>
-                            PR 단계는 빠른 테스트 검증, main 단계는 이미지 빌드와 배포로 목적을 나눴습니다.
-                            GitHub Secrets에는 AWS 접근과 배포에 필요한 값만 저장하고,
-                            DB·JWT·Redis 운영 설정은 AWS Parameter Store에서 관리했습니다.
-                            배포는 ECR과 SSM을 연결하고 마지막에 Actuator 헬스체크를 실행했습니다.
+                            또한 서버에 직접 접속해 수동으로 배포하면서
+                            환경별 설정 차이와 반복 작업이 발생했고,
+                            동일한 배포 절차를 반복하기 어려웠습니다.
                         </p>
 
-                        <h4 class="decision-label">[결과]</h4>
+
+                        <h4 class="decision-label">
+                            [분석 및 기술적 의사결정]
+                        </h4>
+
+                        <p>
+                            애플리케이션과 데이터 저장소의 책임을 분리하기 위해
+                            <strong>MySQL은 AWS RDS</strong>,
+                            <strong>Redis는 ElastiCache</strong>로 분리했습니다.
+                        </p>
+
+                        <p>
+                            서버 접속 방식도 SSH 직접 접속 대신
+                            <strong>IAM Role 기반 AWS SSM</strong>을 사용해
+                            SSH 포트를 개방하지 않는 구조로 변경했습니다.
+                        </p>
+
+                        <p>
+                            CI와 실제 배포의 목적도 분리해
+                            <strong>PR에서는 테스트만 수행</strong>하고,
+                            <strong>main·develop 브랜치 push 시 배포</strong>가
+                            실행되도록 GitHub Actions 워크플로우를 구성했습니다.
+                        </p>
+
+
+                        <h4 class="decision-label">
+                            [구현 및 검증]
+                        </h4>
+
                         <ul>
-                            <li>테스트 환경과 운영 환경의 책임을 명확히 분리</li>
-                            <li>배포 자격 증명과 애플리케이션 런타임 설정을 별도 관리</li>
-                            <li>GitHub Actions → ECR → SSM → EC2 배포 흐름 구성</li>
-                            <li>배포 후 /actuator/health 기반 정상 동작 확인</li>
+
+                            <li>
+                                GitHub Actions에서
+                                <strong>테스트 자동 실행</strong>
+                            </li>
+
+                            <li>
+                                애플리케이션 Docker 이미지를 빌드해
+                                <strong>AWS ECR에 Push</strong>
+                            </li>
+
+                            <li>
+                                <strong>SSM</strong>을 통해
+                                EC2에서 새 이미지를 받아 배포
+                            </li>
+
+                            <li>
+                                배포 후
+                                <strong>Actuator Health Check</strong>로
+                                애플리케이션 실행 상태 검증
+                            </li>
+
+                            <li>
+                                배포 관련 정보는
+                                <strong>GitHub Secrets</strong>,
+                                애플리케이션 운영 설정은
+                                <strong>AWS Parameter Store</strong>로 분리
+                            </li>
+
                         </ul>
+
+                        <p>
+                            최종 배포 흐름은
+                            <strong>
+                                GitHub Actions → Test → ECR Push →
+                                SSM Deploy → EC2 → Health Check
+                            </strong>
+                            형태로 구성했습니다.
+                        </p>
+
+
+                        <h4 class="decision-label">
+                            [결과]
+                        </h4>
+
+                        <ul>
+
+                            <li>
+                                수동 배포 약
+                                <strong>15분 → 자동 배포 약 3분</strong>,
+                                배포 시간 <strong>80% 단축</strong>
+                            </li>
+
+                            <li>
+                                반복적인 수동 배포 절차를
+                                <strong>자동화·표준화</strong>
+                            </li>
+
+                            <li>
+                                IAM Role 기반 SSM을 적용해
+                                <strong>SSH 포트 미개방</strong>
+                            </li>
+
+                            <li>
+                                GitHub Secrets와 Parameter Store를 활용해
+                                <strong>
+                                    배포 정보와 애플리케이션 운영 설정의 책임 분리
+                                </strong>
+                            </li>
+
+                        </ul>
+
                     </article>
+
                 </section>
 
+
+                <!-- =====================================================
+                     6. 결과 및 회고
+                ====================================================== -->
                 <section class="content-section" id="retrospective">
-                    <h2><span>6.</span> 결과 및 회고</h2>
+
+                    <h2>
+                        <span>6.</span>
+                        결과 및 회고
+                    </h2>
 
                     <p class="section-lead">
-                        성능 개선과 배포 자동화는 기술을 추가하는 작업보다,
-                        실제 조건과 책임을 정확히 나누는 설계 과정이 중요했습니다.
+                        성능 개선과 배포 자동화 모두
+                        기술을 추가하는 것보다
+                        문제의 원인과 각 기술의 역할을 먼저 구분하는 것이 중요했습니다.
                     </p>
+
+                    <ul class="simple-list">
+
+                        <li>
+                            <strong>검색 성능 개선</strong>
+                            <span>
+                                인덱스는 단순히 컬럼을 추가하는 것이 아니라
+                                실제 필터링·검색·정렬 조건과 실행 계획을 기준으로
+                                설계해야 한다는 것을 확인했습니다.
+                                그 결과 상품 검색 SQL 평균 실행 시간을
+                                4.6ms에서 1.7ms로 단축했습니다.
+                            </span>
+                        </li>
+
+                        <li>
+                            <strong>인프라 분리</strong>
+                            <span>
+                                EC2 내부에 함께 존재하던 애플리케이션과
+                                MySQL·Redis를 분리하면서,
+                                애플리케이션과 데이터 인프라가
+                                서로 다른 책임을 가져야 한다는 점을 경험했습니다.
+                            </span>
+                        </li>
+
+                        <li>
+                            <strong>CI/CD 자동화</strong>
+                            <span>
+                                단순히 배포 명령을 자동화하는 데 그치지 않고,
+                                테스트·이미지 저장·배포·운영 설정의 책임을 나누어
+                                반복 가능한 배포 흐름을 구성했습니다.
+                                이를 통해 배포 시간을 약 15분에서 3분으로 단축했습니다.
+                            </span>
+                        </li>
+
+                    </ul>
 
                     <p>
-                        복합 인덱스는 단순히 컬럼을 많이 포함한다고 효과가 생기는 것이 아니라,
-                        실제 필터링과 정렬 순서에 맞춰 설계해야 한다는 것을 확인했습니다.
-                        또한 CI/CD는 YAML을 작성하는 작업에 그치지 않고
-                        테스트, 배포 자격 증명, 운영 설정의 책임을 나누는 과정이라는 기준을 세웠습니다.
+                        이 프로젝트를 통해
+                        <strong>
+                            성능과 인프라 문제 역시 추측이 아니라
+                            실행 계획과 측정 결과,
+                            그리고 명확한 책임 분리를 근거로 개선해야 한다
+                        </strong>는 기준을 세울 수 있었습니다.
                     </p>
 
+
                     <div class="bottom-actions">
+
                         <a class="project-button"
                            href="https://github.com/olive-life-team/Olive-Life"
                            target="_blank"
@@ -310,151 +698,268 @@
                             GitHub에서 코드 보기
                         </a>
 
-                        <a class="project-button secondary" href="../index.html#projects">
+                        <a class="project-button secondary"
+                           href="../index.html#projects">
                             다른 프로젝트 보기
                         </a>
+
                     </div>
+
                 </section>
+
             </article>
         </div>
     </section>
+
 </main>
+
 
 <footer class="project-footer">
     <div>
-        <p>© <span id="currentYear"></span> Choi Giljung.</p>
-        <a href="#overview">맨 위로</a>
+
+        <p>
+            © <span id="currentYear"></span> Choi Giljung.
+        </p>
+
+        <a href="#overview">
+            맨 위로
+        </a>
+
     </div>
 </footer>
 
+
 <script>
     (() => {
-        /* 현재 연도 */
-        const currentYear = document.getElementById("currentYear");
+
+        /* =====================================================
+           현재 연도
+        ====================================================== */
+        const currentYear =
+            document.getElementById("currentYear");
 
         if (currentYear) {
-            currentYear.textContent = new Date().getFullYear();
+            currentYear.textContent =
+                new Date().getFullYear();
         }
 
-        /* 목차 링크와 연결 섹션 */
+
+        /* =====================================================
+           목차 링크와 연결 섹션
+        ====================================================== */
         const tocLinks = [
             ...document.querySelectorAll(".project-toc a")
         ];
 
         const sections = tocLinks
             .map(link => {
-                const href = link.getAttribute("href");
+
+                const href =
+                    link.getAttribute("href");
+
                 return document.querySelector(href);
+
             })
             .filter(Boolean);
 
-        if (tocLinks.length === 0 || sections.length === 0) {
+
+        if (
+            tocLinks.length === 0 ||
+            sections.length === 0
+        ) {
             return;
         }
 
+
+        /* =====================================================
+           활성 목차 변경
+        ====================================================== */
         function setActive(sectionId) {
+
             tocLinks.forEach(link => {
+
                 link.classList.toggle(
                     "active",
-                    link.getAttribute("href") === `#${sectionId}`
+                    link.getAttribute("href") ===
+                    `#${sectionId}`
                 );
+
             });
+
         }
 
+
+        /* =====================================================
+           현재 보고 있는 섹션 계산
+        ====================================================== */
         function updateActiveSection() {
+
             /*
-             * 화면 상단 180px 지점을 현재 읽고 있는 기준선으로 사용
+             * 화면 상단 180px 지점을
+             * 현재 읽고 있는 기준선으로 사용
              */
             const activationLine = 180;
 
-            let activeSection = sections[0];
+            let activeSection =
+                sections[0];
+
 
             /*
-             * 기준선을 통과한 가장 마지막 섹션을 현재 섹션으로 선택
+             * 기준선을 통과한 가장 마지막 섹션을
+             * 현재 섹션으로 선택
              */
             for (const section of sections) {
-                const top = section.getBoundingClientRect().top;
+
+                const top =
+                    section
+                        .getBoundingClientRect()
+                        .top;
 
                 if (top <= activationLine) {
                     activeSection = section;
                 } else {
                     break;
                 }
+
             }
+
 
             /*
-             * 마지막 섹션은 내용이 짧으면 기준선까지 올라오지 못할 수 있음.
-             * 페이지 하단에 도달하면 마지막 섹션을 확실하게 활성화.
+             * 마지막 섹션의 내용이 짧은 경우
+             * 기준선까지 올라오지 못할 수 있으므로
+             * 페이지 하단 도달 시 마지막 섹션 활성화
              */
             const reachedBottom =
-                window.innerHeight + window.scrollY >=
+                window.innerHeight +
+                window.scrollY >=
                 document.documentElement.scrollHeight - 8;
 
+
             if (reachedBottom) {
-                activeSection = sections[sections.length - 1];
+
+                activeSection =
+                    sections[sections.length - 1];
+
             }
 
+
             setActive(activeSection.id);
+
         }
 
-        /* 스크롤 이벤트 최적화 */
+
+        /* =====================================================
+           스크롤 이벤트 최적화
+        ====================================================== */
         let ticking = false;
 
+
         function handleScroll() {
+
             if (ticking) {
                 return;
             }
 
             ticking = true;
 
+
             window.requestAnimationFrame(() => {
+
                 updateActiveSection();
+
                 ticking = false;
+
             });
+
         }
 
-        /*
-         * 목차 클릭:
-         * 브라우저 기본 anchor 이동을 그대로 사용하고
-         * 클릭한 항목은 즉시 활성화.
-         * 실제 이동이 끝난 뒤 위치를 다시 계산.
-         */
+
+        /* =====================================================
+           목차 클릭
+        ====================================================== */
         tocLinks.forEach(link => {
-            link.addEventListener("click", () => {
-                const targetId =
-                    link.getAttribute("href").replace("#", "");
 
-                setActive(targetId);
+            link.addEventListener(
+                "click",
+                () => {
 
-                setTimeout(() => {
-                    updateActiveSection();
-                }, 0);
-            });
+                    const targetId =
+                        link
+                            .getAttribute("href")
+                            .replace("#", "");
+
+
+                    setActive(targetId);
+
+
+                    setTimeout(() => {
+
+                        updateActiveSection();
+
+                    }, 0);
+
+                }
+            );
+
         });
 
-        /* 주소의 #값이 바뀌었을 때도 다시 계산 */
-        window.addEventListener("hashchange", () => {
-            window.requestAnimationFrame(updateActiveSection);
-        });
 
+        /* =====================================================
+           hash 변경
+        ====================================================== */
+        window.addEventListener(
+            "hashchange",
+            () => {
+
+                window.requestAnimationFrame(
+                    updateActiveSection
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           scroll
+        ====================================================== */
         window.addEventListener(
             "scroll",
             handleScroll,
-            { passive: true }
+            {
+                passive: true
+            }
         );
 
+
+        /* =====================================================
+           resize
+        ====================================================== */
         window.addEventListener(
             "resize",
             updateActiveSection
         );
 
-        window.addEventListener("load", () => {
-            window.requestAnimationFrame(updateActiveSection);
-        });
+
+        /* =====================================================
+           load
+        ====================================================== */
+        window.addEventListener(
+            "load",
+            () => {
+
+                window.requestAnimationFrame(
+                    updateActiveSection
+                );
+
+            }
+        );
+
 
         /* 최초 1회 실행 */
         updateActiveSection();
+
     })();
 </script>
+
 </body>
 </html>

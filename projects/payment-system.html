@@ -53,13 +53,17 @@
 
 <header class="project-header">
     <div class="project-header-inner">
+
         <a class="project-brand" href="../index.html#home">
             <span class="brand-mark">GJ</span>
             <span>CHOI GILJUNG</span>
         </a>
 
         <nav class="project-header-nav" aria-label="프로젝트 페이지 메뉴">
-            <a href="../index.html#projects">Projects</a>
+
+            <a href="../index.html#projects">
+                Projects
+            </a>
 
             <a
                     href="https://github.com/giljung8228/payment-system-project"
@@ -68,21 +72,25 @@
             >
                 GitHub
             </a>
+
         </nav>
     </div>
 </header>
 
+
 <main>
+
     <!-- =====================================================
-         상단 소개
+         프로젝트 상단 소개
     ====================================================== -->
     <section class="project-intro" id="overview">
         <div class="project-intro-inner">
+
             <h1>Payment System</h1>
 
             <p class="project-intro-description">
-                PortOne을 연동해 결제 준비·승인·취소·환불과<br>
-                주문·재고·포인트 상태의 정합성을 관리하는 결제 백엔드
+                PortOne을 연동해 주문 생성부터 결제 준비·승인·취소,<br>
+                포인트와 결제 상태의 정합성을 관리하는 결제 백엔드 시스템
             </p>
 
             <p class="project-intro-meta">
@@ -90,7 +98,7 @@
                 &nbsp;&nbsp;·&nbsp;&nbsp;
                 백엔드 6명
                 &nbsp;&nbsp;·&nbsp;&nbsp;
-                결제 API 담당
+                팀장
             </p>
 
             <div class="project-tags" aria-label="핵심 기술">
@@ -103,6 +111,7 @@
             </div>
 
             <div class="project-intro-actions">
+
                 <a
                         class="project-button"
                         href="https://github.com/giljung8228/payment-system-project"
@@ -120,12 +129,14 @@
                     <i class="fa fa-arrow-left" aria-hidden="true"></i>
                     프로젝트 목록
                 </a>
+
             </div>
         </div>
     </section>
 
+
     <!-- =====================================================
-         본문
+         프로젝트 본문
     ====================================================== -->
     <section class="project-document">
         <div class="project-layout">
@@ -133,6 +144,7 @@
             <!-- 왼쪽 목차 -->
             <aside class="project-sidebar">
                 <nav class="project-toc" aria-label="프로젝트 목차">
+
                     <p class="toc-title">목차</p>
 
                     <a href="#overview-section">1. 프로젝트 소개</a>
@@ -140,9 +152,11 @@
                     <a href="#stack">3. 기술 스택</a>
                     <a href="#architecture">4. 아키텍처와 주요 기능</a>
                     <a href="#decisions">5. 기술적 의사결정</a>
-                    <a href="#verification">6. 검증과 회고</a>
+                    <a href="#retrospective">6. 결과 및 회고</a>
+
                 </nav>
             </aside>
+
 
             <!-- 오른쪽 본문 -->
             <article class="project-content">
@@ -155,6 +169,7 @@
                     >
                 </div>
 
+
                 <!-- =====================================================
                      1. 프로젝트 소개
                 ====================================================== -->
@@ -162,30 +177,43 @@
                         class="content-section"
                         id="overview-section"
                 >
+
                     <h2>
                         <span>1.</span>
                         프로젝트 소개
                     </h2>
 
                     <p class="section-lead">
-                        외부 결제가 성공했는지만 확인하지 않고,
-                        내부 주문·재고·포인트 처리까지 완료되어야
-                        하나의 결제가 끝난다고 정의했습니다.
+                        외부 결제가 성공했다는 사실만으로 결제를 완료하지 않고,
+                        외부 결제 상태와 내부 주문 데이터를 함께 검증하도록 설계했습니다.
                     </p>
 
                     <p>
-                        주문 생성부터 결제 준비, 결제 승인, 결제 취소와 환불,
-                        포인트 사용·적립·복구, 웹훅 기반 상태 동기화를 구현한
-                        결제 시스템 백엔드 프로젝트입니다.
+                        Payment System은 PortOne을 연동해
+                        주문 생성부터 결제 준비·승인·취소,
+                        포인트 사용·적립·복구,
+                        웹훅 기반 결제 상태 동기화까지 구현한
+                        <strong>Spring Boot 기반 결제 시스템</strong>입니다.
                     </p>
 
                     <p>
-                        주문과 결제 데이터를 분리하고,
-                        결제 결과에 따라 주문 상태와 재고, 포인트 상태가
-                        함께 일관되게 변경되도록 설계했습니다.
+                        팀장으로 프로젝트 일정과 역할을 조율했으며,
+                        <strong>
+                            PortOne 결제 연동과
+                            결제 준비·승인·취소 API
+                        </strong>를 담당했습니다.
+                    </p>
+
+                    <p>
+                        외부 결제 시스템과 내부 DB 트랜잭션을
+                        하나의 트랜잭션으로 묶을 수 없다는 점을 고려해,
+                        <strong>
+                            중복 승인 방지·멱등 처리·외부 상태 검증·보상 처리
+                        </strong>를 중심으로 결제 흐름을 설계했습니다.
                     </p>
 
                 </section>
+
 
                 <!-- =====================================================
                      2. 담당 역할
@@ -194,19 +222,21 @@
                         class="content-section"
                         id="role"
                 >
+
                     <h2>
                         <span>2.</span>
                         담당 역할
                     </h2>
 
                     <ul class="simple-list">
+
                         <li>
                             <strong>결제 준비</strong>
 
                             <span>
-                                주문 금액과 사용 포인트를 기준으로
-                                실제 결제 금액을 계산하고,
-                                결제 승인 전 필요한 내부 결제 정보를 생성했습니다.
+                                주문 상태와 소유자, 포인트 사용 정보를 검증하고
+                                실제 결제 금액을 계산해
+                                결제 준비 정보를 생성했습니다.
                             </span>
                         </li>
 
@@ -214,9 +244,18 @@
                             <strong>결제 승인</strong>
 
                             <span>
-                                PortOne의 실제 결제 상태와 금액을 다시 확인한 뒤,
-                                재고 차감과 포인트 사용,
-                                결제·주문 상태 변경을 연결했습니다.
+                                PortOne에서 실제 결제 상태와 금액을 다시 조회하고,
+                                내부 결제 정보와 일치하는 경우에만
+                                주문·결제 상태를 확정하도록 구현했습니다.
+                            </span>
+                        </li>
+
+                        <li>
+                            <strong>중복 승인·정합성 제어</strong>
+
+                            <span>
+                                사용자 승인 요청과 웹훅이 동시에 처리될 수 있는 상황을 고려해
+                                비관적 락과 상태 기반 멱등 처리를 적용했습니다.
                             </span>
                         </li>
 
@@ -224,13 +263,17 @@
                             <strong>결제 취소·보상</strong>
 
                             <span>
-                                외부 결제 성공 후 내부 처리가 실패한 경우
+                                외부 결제 성공 후 내부 처리에 실패한 경우
                                 PortOne 결제를 취소하고,
-                                재고·포인트·주문 상태를 복구하도록 설계했습니다.
+                                별도의 보상 트랜잭션에서
+                                결제·환불 상태를 기록하도록 구성했습니다.
                             </span>
                         </li>
+
                     </ul>
+
                 </section>
+
 
                 <!-- =====================================================
                      3. 기술 스택
@@ -239,17 +282,19 @@
                         class="content-section"
                         id="stack"
                 >
+
                     <h2>
                         <span>3.</span>
                         기술 스택
                     </h2>
 
                     <div class="stack-groups">
+
                         <div>
                             <strong>Backend</strong>
 
                             <p>
-                                Java 17 · Spring Boot · Gradle
+                                Java 17 · Spring Boot 4.0.1 · Gradle
                             </p>
                         </div>
 
@@ -265,7 +310,7 @@
                             <strong>Security</strong>
 
                             <p>
-                                Spring Security · JWT
+                                Spring Security · JJWT 0.12.3
                             </p>
                         </div>
 
@@ -273,7 +318,7 @@
                             <strong>Payment</strong>
 
                             <p>
-                                PortOne API · Payment Confirm · Payment Cancel
+                                PortOne Server SDK 0.23.0
                             </p>
                         </div>
 
@@ -281,7 +326,7 @@
                             <strong>Transaction</strong>
 
                             <p>
-                                @Transactional · REQUIRES_NEW · 보상 처리
+                                @Transactional · Pessimistic Lock · REQUIRES_NEW
                             </p>
                         </div>
 
@@ -292,8 +337,11 @@
                                 Postman · Git · GitHub · IntelliJ IDEA
                             </p>
                         </div>
+
                     </div>
+
                 </section>
+
 
                 <!-- =====================================================
                      4. 아키텍처와 주요 기능
@@ -302,10 +350,12 @@
                         class="content-section"
                         id="architecture"
                 >
+
                     <h2>
                         <span>4.</span>
                         아키텍처와 주요 기능
                     </h2>
+
 
                     <h3 class="sub-title">
                         4.1 서비스 아키텍처
@@ -319,57 +369,59 @@
                     </div>
 
                     <p class="image-description">
-                        클라이언트의 요청은 Spring Boot 서버의
-                        Controller, Service, Repository 계층을 거쳐 처리됩니다.
-                        결제 승인과 취소는 PortOne API와 통신하며,
-                        주문·결제·포인트·멤버십 데이터는 MySQL에 저장합니다.
+                        클라이언트의 결제 요청은 Spring Boot 서버에서 검증하고,
+                        결제 승인·취소 과정에서 PortOne과 통신합니다.
+                        주문·결제·상품·포인트 정보는 MySQL에 저장하며,
+                        외부 결제 결과와 내부 데이터를 비교한 뒤
+                        최종 결제 상태를 결정합니다.
                     </p>
+
 
                     <h3 class="sub-title">
                         4.2 주요 기능
                     </h3>
 
                     <ul class="simple-list compact">
+
+                        <li>
+                            <strong>주문</strong>
+                            주문 생성과 주문 상태를 관리합니다.
+                        </li>
+
                         <li>
                             <strong>결제 준비</strong>
-                            주문 금액과 포인트 사용액을 기준으로
-                            결제 시도 정보를 생성합니다.
+                            주문과 포인트 사용 정보를 검증하고
+                            실제 결제 금액과 결제 정보를 준비합니다.
                         </li>
 
                         <li>
                             <strong>결제 승인</strong>
-                            PortOne 결제 상태와 실제 금액을 검증한 뒤
-                            내부 결제 상태를 확정합니다.
+                            PortOne의 실제 결제 상태·금액을 재검증한 뒤
+                            내부 결제를 확정합니다.
                         </li>
 
                         <li>
-                            <strong>결제 취소</strong>
-                            취소 요청을 PortOne에 전달하고
-                            결제와 주문 상태를 변경합니다.
+                            <strong>결제 취소·환불</strong>
+                            PortOne 결제를 취소하고
+                            결제·주문·환불 상태를 관리합니다.
                         </li>
 
                         <li>
-                            <strong>환불·복구</strong>
-                            재고와 사용 포인트를 복구하고
-                            환불 이력을 저장합니다.
+                            <strong>포인트</strong>
+                            결제 과정에서 포인트를 사용하고,
+                            취소·실패 상황에서는 필요한 상태를 복구합니다.
                         </li>
 
                         <li>
                             <strong>웹훅 동기화</strong>
-                            PortOne의 결제 상태 변경 이벤트를 수신하고
-                            내부 상태를 동기화합니다.
+                            PortOne의 결제 상태 변경 이벤트를 수신해
+                            내부 결제 상태를 동기화합니다.
                         </li>
+
                     </ul>
 
-                    <h3 class="sub-title">
-                        4.3 API 명세
-                    </h3>
-
-                    <p>
-                        인증, 상품, 주문, 결제, 포인트, 멤버십,
-                        환불과 웹훅을 포함한 17개 API를 구현했습니다.
-                    </p>
                 </section>
+
 
                 <!-- =====================================================
                      5. 기술적 의사결정
@@ -378,176 +430,348 @@
                         class="content-section"
                         id="decisions"
                 >
+
                     <h2>
                         <span>5.</span>
                         기술적 의사결정
                     </h2>
 
-                    <!-- 첫 번째 트러블슈팅 -->
+
+                    <!-- =================================================
+                         5-1. 중복 승인과 외부 결제 정합성
+                    ================================================== -->
                     <article class="troubleshooting">
+
                         <h3>
-                            결제 승인 전 PortOne 상태와 금액 재검증
+                            결제 중복 승인 방지 및 외부 결제 정합성 보장
                         </h3>
+
 
                         <h4 class="decision-label">
                             [문제]
                         </h4>
 
                         <p>
-                            클라이언트가 전달한 결제 성공 결과만 믿고
-                            내부 결제 상태를 확정하면,
-                            실제 PortOne 상태나 결제 금액이
-                            서버에서 준비한 정보와 다를 가능성이 있었습니다.
+                            결제 완료 과정에서는
+                            <strong>사용자의 승인 요청</strong>뿐 아니라
+                            <strong>PortOne 웹훅</strong>을 통해서도
+                            동일한 결제의 상태 변경이 요청될 수 있었습니다.
                         </p>
 
+                        <p>
+                            두 요청이 동시에 같은 결제를 처리할 경우
+                            동일한 결제가 두 번 확정되거나,
+                            재고·포인트 등의 후처리가
+                            중복으로 실행될 가능성이 있었습니다.
+                        </p>
+
+                        <p>
+                            또한 외부 결제는 성공했지만
+                            내부 재고·포인트·주문 처리 중 예외가 발생하면
+                            <strong>
+                                PortOne의 결제 상태와 내부 주문 데이터가
+                                서로 달라질 수 있는 문제
+                            </strong>가 존재했습니다.
+                        </p>
+
+
                         <h4 class="decision-label">
-                            [기술적 의사결정]
+                            [분석 및 기술적 의사결정]
                         </h4>
 
                         <p>
-                            결제 승인 API에서 PortOne 결제 정보를 다시 조회하고,
-                            실제 결제 상태가 PAID인지 확인했습니다.
-                            또한 PortOne의 결제 금액과
-                            내부에서 준비한 결제 금액을 비교했습니다.
+                            먼저 동일 결제를 여러 요청이 동시에 변경하지 못하도록
+                            결제 승인 과정에서
+                            <strong>
+                                Payment · Order · Product를 비관적 락으로 조회
+                            </strong>했습니다.
                         </p>
 
                         <p>
-                            금액이 일치하지 않으면
-                            결제를 완료 상태로 변경하지 않고
-                            PortOne 결제를 즉시 취소하도록 처리했습니다.
+                            락만으로 중복 처리를 막는 데 그치지 않고,
+                            이미 완료된 결제라면 같은 승인 로직을 다시 실행하지 않도록
+                            <strong>결제 상태 기반 멱등 처리</strong>도 적용했습니다.
                         </p>
+
+                        <p>
+                            결제 확정 전에는 클라이언트가 전달한 결과를 그대로 신뢰하지 않고,
+                            <strong>PortOne API에서 실제 결제 정보를 다시 조회</strong>했습니다.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                실제 결제 상태가 정상 완료 상태인지 확인
+                            </li>
+
+                            <li>
+                                PortOne에서 조회한 결제 금액과
+                                내부 준비 금액 비교
+                            </li>
+
+                            <li>
+                                상태 또는 금액이 일치하지 않으면
+                                내부 결제 완료 처리 차단
+                            </li>
+
+                        </ul>
+
+
+                        <h4 class="decision-label">
+                            [구현 및 검증]
+                        </h4>
+
+                        <p>
+                            외부 결제 성공 이후 내부 처리 중 예외가 발생한 경우에는
+                            단순히 DB 트랜잭션을 롤백하는 것으로는
+                            이미 완료된 외부 결제를 되돌릴 수 없습니다.
+                        </p>
+
+                        <p>
+                            따라서 내부 처리 실패를 감지하면
+                            <strong>PortOne 결제를 명시적으로 취소</strong>하고,
+                            보상 처리 결과는
+                            <strong>REQUIRES_NEW 트랜잭션</strong>으로 분리했습니다.
+                        </p>
+
+                        <p>
+                            기존 승인 트랜잭션이 롤백되더라도
+                            새로운 트랜잭션에서
+                            결제·환불 상태를 저장할 수 있도록 하기 위한 선택이었습니다.
+                        </p>
+
 
                         <h4 class="decision-label">
                             [결과]
                         </h4>
 
                         <ul>
+
                             <li>
-                                클라이언트 요청 값에만 의존하지 않는
-                                서버 기반 결제 검증 구조 구성
+                                사용자 승인 요청과 웹훅이 동시에 호출되어도
+                                <strong>동일 결제가 한 번만 확정</strong>되도록 처리
                             </li>
 
                             <li>
-                                결제 금액 불일치 시
-                                내부 상태 확정 전 자동 취소
+                                PortOne 실제 상태와 금액을 서버에서 재검증해
+                                <strong>금액 불일치 결제 차단</strong>
                             </li>
 
                             <li>
-                                외부 결제 금액과 내부 주문 금액의
-                                정합성 확보
+                                외부 결제 성공 후 내부 처리 실패 시
+                                <strong>PortOne 결제 자동 취소</strong>
                             </li>
+
+                            <li>
+                                보상 처리를 별도 트랜잭션으로 분리해
+                                <strong>
+                                    외부 결제와 내부 결제·주문 데이터의
+                                    불일치 방지
+                                </strong>
+                            </li>
+
                         </ul>
+
                     </article>
 
-                    <!-- 두 번째 트러블슈팅 -->
+
+                    <!-- =================================================
+                         5-2. 결제 준비 멱등 처리
+                    ================================================== -->
                     <article class="troubleshooting">
+
                         <h3>
-                            외부 결제 성공 후 내부 처리 실패에 대한 보상 처리
+                            결제 준비 요청 멱등 처리 및 전액 포인트 결제 분기
                         </h3>
+
 
                         <h4 class="decision-label">
                             [문제]
                         </h4>
 
                         <p>
-                            PortOne 결제는 이미 성공했지만,
-                            이후 재고 차감, 포인트 사용,
-                            주문 완료 처리 중 예외가 발생하면
-                            외부 결제 상태와 내부 주문 상태가 달라질 수 있었습니다.
+                            네트워크 지연이나 사용자 재시도로 인해
+                            결제 준비 API가 반복 호출되면,
+                            동일한 주문에 대해
+                            <strong>
+                                여러 개의 PENDING 결제 정보가
+                                중복 생성될 가능성
+                            </strong>이 있었습니다.
                         </p>
 
                         <p>
-                            내부 DB 트랜잭션을 롤백하더라도
-                            이미 성공한 외부 결제는
-                            자동으로 취소되지 않는 문제가 있었습니다.
+                            또한 포인트로 주문 금액 전체를 결제해
+                            실제 결제 금액이 <strong>0원</strong>인 경우에도
+                            일반 결제와 동일하게 PortOne을 호출하면
+                            불필요한 외부 PG 요청이 발생합니다.
                         </p>
 
+
                         <h4 class="decision-label">
-                            [기술적 의사결정]
+                            [분석 및 기술적 의사결정]
                         </h4>
 
                         <p>
-                            내부 후처리 중 예외가 발생하면
-                            PortOne 결제를 명시적으로 취소하고,
-                            별도의 보상 서비스에서
-                            내부 데이터를 복구하도록 설계했습니다.
+                            결제 준비 요청이 반복되더라도
+                            같은 조건의 결제라면 새로운 결제 정보를 만들 필요가 없다고 판단했습니다.
                         </p>
 
                         <p>
-                            재고 차감 여부와 포인트 사용 여부를 각각 추적해
-                            실제로 반영된 데이터만 선택적으로 복구했습니다.
+                            따라서 결제 준비 전에
+                            <strong>
+                                주문 소유자 · 주문 상태 · 사용 포인트
+                            </strong>를 검증하고,
+                            동일 주문에 대해 기존 PENDING 결제를 확인하도록 구성했습니다.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <strong>결제 금액과 결제 수단이 동일:</strong>
+                                기존 PENDING 결제 정보 재사용
+                            </li>
+
+                            <li>
+                                <strong>결제 금액 또는 결제 수단 변경:</strong>
+                                새로운 결제 정보 생성
+                            </li>
+
+                        </ul>
+
+                        <p>
+                            실제 결제 금액이 0원인 경우에는
+                            외부 결제 승인이 필요하지 않기 때문에
+                            <strong>PortOne 호출 없이 내부 결제 흐름으로 분기</strong>했습니다.
+                        </p>
+
+
+                        <h4 class="decision-label">
+                            [구현 및 검증]
+                        </h4>
+
+                        <p>
+                            동일한 주문으로 결제 준비 API를 반복 호출해
+                            같은 조건에서는 기존 결제 정보가 재사용되는지 확인하고,
+                            금액이나 결제 수단이 달라질 때만
+                            새로운 결제 정보가 생성되는지 검증했습니다.
                         </p>
 
                         <p>
-                            보상 로직은 REQUIRES_NEW 트랜잭션으로 분리해,
-                            기존 승인 트랜잭션이 실패하더라도
-                            환불과 상태 복구가 완료되도록 했습니다.
+                            또한 전액 포인트 사용으로
+                            최종 결제 금액이 0원이 되는 경우
+                            PortOne 호출 없이 주문의 결제 흐름을
+                            처리하도록 분기했습니다.
                         </p>
+
 
                         <h4 class="decision-label">
                             [결과]
                         </h4>
 
                         <ul>
+
                             <li>
-                                내부 처리 실패 시 PortOne 결제 자동 취소
+                                반복된 결제 준비 요청에서도
+                                <strong>중복 PENDING 결제 생성 방지</strong>
                             </li>
 
                             <li>
-                                실제로 반영된 재고와 사용 포인트만 선택 복구
+                                동일 조건의 요청에서는
+                                <strong>기존 결제 정보 재사용</strong>
                             </li>
 
                             <li>
-                                결제·주문 상태와 환불 이력을
-                                별도 트랜잭션에서 저장
+                                일반 결제와 전액 포인트 결제를
+                                <strong>하나의 결제 준비 API에서 처리</strong>
                             </li>
 
                             <li>
-                                외부 결제 상태와 내부 데이터의
-                                불일치 가능성 감소
+                                전액 포인트 주문에서
+                                <strong>불필요한 외부 PG 호출 제거</strong>
                             </li>
+
                         </ul>
+
                     </article>
+
                 </section>
 
+
                 <!-- =====================================================
-                     6. 검증과 회고
+                     6. 결과 및 회고
                 ====================================================== -->
                 <section
                         class="content-section"
-                        id="verification"
+                        id="retrospective"
                 >
+
                     <h2>
                         <span>6.</span>
-                        검증과 회고
+                        결과 및 회고
                     </h2>
 
                     <p class="section-lead">
-                        정상 결제뿐 아니라 인증 실패, 재고 부족,
-                        동시 주문과 다른 사용자의 주문 상태 변경까지 검증했습니다.
+                        결제는 외부 API의 성공 여부만 확인하는 기능이 아니라,
+                        중복 요청과 내부 처리 실패까지 고려해야 하는
+                        정합성 문제라는 점을 경험했습니다.
                     </p>
 
-                    <p>
-                        회원가입과 로그인부터 상품 조회, 주문 생성,
-                        결제 준비·승인·취소, 포인트와 멤버십,
-                        환불과 웹훅까지 전체 흐름을 테스트했습니다.
-                    </p>
+                    <ul class="simple-list">
+
+                        <li>
+                            <strong>중복 요청 제어</strong>
+
+                            <span>
+                                사용자 승인 요청과 웹훅이 동시에 발생할 수 있는 상황에서
+                                비관적 락과 상태 기반 멱등 처리를 적용해
+                                동일 결제가 중복 확정되지 않도록 했습니다.
+                            </span>
+                        </li>
+
+                        <li>
+                            <strong>외부·내부 정합성</strong>
+
+                            <span>
+                                PortOne의 실제 결제 상태와 금액을 서버에서 다시 검증하고,
+                                내부 처리 실패 시 외부 결제를 취소하는
+                                보상 흐름을 구성했습니다.
+                            </span>
+                        </li>
+
+                        <li>
+                            <strong>멱등한 결제 준비</strong>
+
+                            <span>
+                                반복되는 결제 준비 요청에서는
+                                기존 PENDING 결제를 재사용하고,
+                                실제 조건이 달라지는 경우에만 새 결제를 생성했습니다.
+                            </span>
+                        </li>
+
+                        <li>
+                            <strong>전액 포인트 결제</strong>
+
+                            <span>
+                                실제 결제 금액이 0원인 경우
+                                외부 PG를 호출하지 않도록 분리해
+                                결제 수단에 맞는 처리 흐름을 구성했습니다.
+                            </span>
+                        </li>
+
+                    </ul>
 
                     <p>
-                        동시 주문 생성에서 중복 주문이 발생하는 상황과
-                        다른 사용자의 결제 요청이 기존 주문 상태에 영향을 주는 문제를 재현하고,
-                        수정 후 재테스트를 진행했습니다.
+                        이 프로젝트를 통해
+                        <strong>
+                            외부 시스템과 내부 트랜잭션의 경계를 명확히 구분하고,
+                            실패했을 때 데이터를 어떤 상태로 되돌릴 것인지까지
+                            설계해야 결제 정합성을 유지할 수 있다
+                        </strong>는 점을 배웠습니다.
                     </p>
 
-                    <p>
-                        이번 프로젝트를 통해 결제 시스템은
-                        외부 API 호출 성공만으로 끝나는 기능이 아니라는 점을 배웠습니다.
-                        외부 결제와 내부 트랜잭션의 경계를 구분하고,
-                        실패 시 취소·환불·상태 복구까지 포함해야
-                        실제 운영 환경에서 데이터 정합성을 유지할 수 있었습니다.
-                    </p>
 
                     <div class="bottom-actions">
+
                         <a
                                 class="project-button"
                                 href="https://github.com/giljung8228/payment-system-project"
@@ -563,15 +787,21 @@
                         >
                             다른 프로젝트 보기
                         </a>
+
                     </div>
+
                 </section>
+
             </article>
         </div>
     </section>
+
 </main>
+
 
 <footer class="project-footer">
     <div>
+
         <p>
             © <span id="currentYear"></span> Choi Giljung.
         </p>
@@ -579,160 +809,237 @@
         <a href="#overview">
             맨 위로
         </a>
+
     </div>
 </footer>
 
+
 <script>
     (() => {
-        /* 현재 연도 */
-        const currentYear = document.getElementById("currentYear");
+
+        /* =====================================================
+           현재 연도
+        ====================================================== */
+        const currentYear =
+            document.getElementById("currentYear");
 
         if (currentYear) {
-            currentYear.textContent = new Date().getFullYear();
+            currentYear.textContent =
+                new Date().getFullYear();
         }
 
-        /* 목차 링크 */
+
+        /* =====================================================
+           목차 링크와 연결 섹션
+        ====================================================== */
         const tocLinks = [
             ...document.querySelectorAll(".project-toc a")
         ];
 
-        /* 목차와 연결된 섹션 */
         const sections = tocLinks
             .map(link => {
-                const href = link.getAttribute("href");
+
+                const href =
+                    link.getAttribute("href");
+
                 return document.querySelector(href);
+
             })
             .filter(Boolean);
 
-        if (tocLinks.length === 0 || sections.length === 0) {
+
+        if (
+            tocLinks.length === 0 ||
+            sections.length === 0
+        ) {
             return;
         }
 
+
+        /* =====================================================
+           활성 목차 변경
+        ====================================================== */
         function setActive(sectionId) {
+
             tocLinks.forEach(link => {
-                const href = link.getAttribute("href");
 
                 link.classList.toggle(
                     "active",
-                    href === `#${sectionId}`
+                    link.getAttribute("href") ===
+                    `#${sectionId}`
                 );
+
             });
+
         }
 
+
+        /* =====================================================
+           현재 보고 있는 섹션 계산
+        ====================================================== */
         function updateActiveSection() {
-            /*
-             * 일반 섹션 판단 기준
-             *
-             * 헤더 아래 약 180px 지점을
-             * 현재 읽고 있는 위치로 판단
-             */
+
             const activationLine = 180;
 
-            let activeSection = sections[0];
+            let activeSection =
+                sections[0];
 
-            /*
-             * 화면 상단 180px 지점을 통과한
-             * 가장 마지막 섹션을 선택
-             */
+
             for (const section of sections) {
+
                 const top =
-                    section.getBoundingClientRect().top;
+                    section
+                        .getBoundingClientRect()
+                        .top;
 
                 if (top <= activationLine) {
+
                     activeSection = section;
+
                 } else {
+
                     break;
+
                 }
+
             }
+
 
             /*
-             * 마지막 섹션은 페이지 끝 때문에
-             * 180px까지 올라오지 못할 수 있음.
-             *
-             * 마지막 섹션 제목이 화면의 55% 지점까지
-             * 올라오면 마지막 항목 활성화
+             * 마지막 섹션은 내용이 짧아
+             * activationLine까지 올라오지 못할 수 있으므로
+             * 페이지 하단 도달 시 마지막 섹션 활성화
              */
-            const lastSection =
-                sections[sections.length - 1];
+            const reachedBottom =
+                window.innerHeight +
+                window.scrollY >=
+                document.documentElement.scrollHeight - 8;
 
-            const lastSectionTop =
-                lastSection.getBoundingClientRect().top;
 
-            const lastSectionTrigger =
-                window.innerHeight * 0.55;
+            if (reachedBottom) {
 
-            if (lastSectionTop <= lastSectionTrigger) {
-                activeSection = lastSection;
+                activeSection =
+                    sections[sections.length - 1];
+
             }
 
+
             setActive(activeSection.id);
+
         }
 
-        /*
-         * 스크롤 이벤트가 너무 많이 실행되지 않도록
-         * requestAnimationFrame 사용
-         */
+
+        /* =====================================================
+           스크롤 이벤트 최적화
+        ====================================================== */
         let ticking = false;
 
+
         function handleScroll() {
+
             if (ticking) {
                 return;
             }
 
+
             ticking = true;
 
-            requestAnimationFrame(() => {
+
+            window.requestAnimationFrame(() => {
+
                 updateActiveSection();
+
                 ticking = false;
+
             });
+
         }
 
-        /*
-         * 목차 클릭 후 브라우저 기본 anchor 이동이 끝나면
-         * 현재 위치를 다시 계산
-         *
-         * preventDefault 사용하지 않음
-         * scrollTo 사용하지 않음
-         */
+
+        /* =====================================================
+           목차 클릭
+        ====================================================== */
         tocLinks.forEach(link => {
-            link.addEventListener("click", () => {
-                setTimeout(() => {
-                    updateActiveSection();
-                }, 0);
-            });
-        });
 
-        /*
-         * URL의 #값으로 이동했을 때도 재계산
-         */
-        window.addEventListener("hashchange", () => {
-            requestAnimationFrame(
-                updateActiveSection
+            link.addEventListener(
+                "click",
+                () => {
+
+                    const targetId =
+                        link
+                            .getAttribute("href")
+                            .replace("#", "");
+
+
+                    setActive(targetId);
+
+
+                    setTimeout(() => {
+
+                        updateActiveSection();
+
+                    }, 0);
+
+                }
             );
+
         });
 
+
+        /* =====================================================
+           hash 변경
+        ====================================================== */
+        window.addEventListener(
+            "hashchange",
+            () => {
+
+                window.requestAnimationFrame(
+                    updateActiveSection
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           scroll
+        ====================================================== */
         window.addEventListener(
             "scroll",
             handleScroll,
-            { passive: true }
+            {
+                passive: true
+            }
         );
 
+
+        /* =====================================================
+           resize
+        ====================================================== */
         window.addEventListener(
             "resize",
             updateActiveSection
         );
 
-        window.addEventListener("load", () => {
-            requestAnimationFrame(
-                updateActiveSection
-            );
-        });
 
-        /*
-         * JS가 이미 로드된 상태에서도
-         * 최초 한 번 실행
-         */
+        /* =====================================================
+           load
+        ====================================================== */
+        window.addEventListener(
+            "load",
+            () => {
+
+                window.requestAnimationFrame(
+                    updateActiveSection
+                );
+
+            }
+        );
+
+
+        /* 최초 1회 실행 */
         updateActiveSection();
+
     })();
 </script>
 
